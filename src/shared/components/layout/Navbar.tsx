@@ -10,6 +10,7 @@ import {
   Swords,
   LogOut,
   User,
+  Settings,
   HelpCircle,
   BookOpen,
   Shield,
@@ -358,6 +359,20 @@ export function Navbar() {
 
                   <div className="my-1 border-t border-white/[0.08]" />
 
+                  {/* Settings */}
+                  <div className="py-1">
+                    <a
+                      href={`${ACCOUNTS_URL}/settings`}
+                      onClick={() => setProfileMenuOpen(false)}
+                      className="flex items-center gap-2.5 px-4 py-2 text-gray-300 hover:bg-purple-500/10 hover:text-white transition-colors"
+                    >
+                      <Settings size={15} className="text-purple-400 shrink-0" />
+                      <span>Settings</span>
+                    </a>
+                  </div>
+
+                  <div className="my-1 border-t border-white/[0.08]" />
+
                   {/* Logout */}
                   <div className="pt-1">
                     <button
@@ -466,6 +481,14 @@ export function Navbar() {
                     <span>Admin Panel</span>
                   </a>
                 )}
+                <a
+                  href={`${ACCOUNTS_URL}/settings`}
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-gray-300 hover:bg-purple-500/10 hover:text-white transition-colors"
+                >
+                  <Settings size={16} className="text-purple-400 shrink-0" />
+                  <span>Settings</span>
+                </a>
                 <Button
                   variant="danger"
                   className="w-full flex items-center justify-center gap-2 mt-2"
