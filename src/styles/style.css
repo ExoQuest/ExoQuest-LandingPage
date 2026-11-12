@@ -2923,10 +2923,16 @@ section {
   flex-direction: column;
   gap: 20px;
 }
-.mobile-nav-drawer.active {
+.mobile-nav-drawer.active,
+.mobile-nav-drawer.open {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
+}
+@media (min-width: 993px) {
+  .mobile-nav-drawer {
+    display: none !important;
+  }
 }
 .mobile-nav-group {
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
