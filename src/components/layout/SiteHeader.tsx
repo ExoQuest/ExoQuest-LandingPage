@@ -21,6 +21,35 @@ export function SiteHeader({ currentRoute, onNavigate }: SiteHeaderProps) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (isMobileOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsMobileOpen(false);
+      }
+    };
+
+    const handleResize = () => {
+      if (window.innerWidth > 992) {
+        setIsMobileOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("resize", handleResize);
+    };
+  }, [isMobileOpen]);
+
   const handleLinkClick = (e: React.MouseEvent, route: NavRoute, targetId?: string) => {
     e.preventDefault();
     setIsMobileOpen(false);
@@ -29,7 +58,7 @@ export function SiteHeader({ currentRoute, onNavigate }: SiteHeaderProps) {
 
   return (
     <>
-      <header className={`site-header ${isScrolled ? "scrolled" : ""}`} id="site-header">
+      <header className={`site-header ${isScrolled ? "header-scrolled scrolled" : ""}`} id="site-header">
         <div className="header-inner">
           <div
             className="brand-identity brand-identity--static cursor-pointer"
@@ -79,6 +108,8 @@ export function SiteHeader({ currentRoute, onNavigate }: SiteHeaderProps) {
               className="mobile-toggle-btn"
               id="mobile-toggle"
               aria-label="Toggle Navigation Drawer"
+              aria-expanded={isMobileOpen}
+              aria-controls="mobile-drawer"
               onClick={() => setIsMobileOpen((prev) => !prev)}
             >
               {isMobileOpen ? (
@@ -99,7 +130,7 @@ export function SiteHeader({ currentRoute, onNavigate }: SiteHeaderProps) {
       </header>
 
       {/* Mobile Navigation Drawer */}
-      <div className={`mobile-nav-drawer ${isMobileOpen ? "open" : ""}`} id="mobile-drawer" aria-hidden={!isMobileOpen}>
+      <div className={`mobile-nav-drawer ${isMobileOpen ? "active open" : ""}`} id="mobile-drawer" aria-hidden={!isMobileOpen}>
         <div className="mobile-nav-group">
           <ul className="mobile-nav-links">
             <li>
@@ -144,4 +175,3 @@ export function SiteHeader({ currentRoute, onNavigate }: SiteHeaderProps) {
     </>
   );
 }
-

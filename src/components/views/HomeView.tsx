@@ -5,6 +5,7 @@ import { FuzzyText } from "../effects/FuzzyText";
 import { InteractiveTerminal } from "../sandbox/InteractiveTerminal";
 import { CircularGallery } from "../events/CircularGallery";
 import { NavRoute } from "../layout/SiteHeader";
+import { useServiceLinks } from "@/config/links";
 
 interface HomeViewProps {
   isActive: boolean;
@@ -13,6 +14,7 @@ interface HomeViewProps {
 }
 
 export function HomeView({ isActive, onNavigate, onShowToast }: HomeViewProps) {
+  const links = useServiceLinks();
   return (
     <div className={`app-view ${isActive ? "active" : ""}`} id="view-home" data-view="home">
       {/* ======================================= */}
@@ -79,15 +81,8 @@ export function HomeView({ isActive, onNavigate, onShowToast }: HomeViewProps) {
             {/* Two CTAs explicitly naming both actions */}
             <div className="hero-cta-wrap">
               <a
-                href="#free-challenge"
+                href={links.practice}
                 className="hero-cta-secondary scale-btn"
-                onClick={(e) => {
-                  e.preventDefault();
-                  const target = document.getElementById("free-challenge");
-                  if (target) {
-                    target.scrollIntoView({ behavior: "smooth" });
-                  }
-                }}
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <polyline points="4 17 10 11 4 5"></polyline>
@@ -97,12 +92,8 @@ export function HomeView({ isActive, onNavigate, onShowToast }: HomeViewProps) {
               </a>
 
               <a
-                href="#contact"
+                href={links.competitions}
                 className="hero-cta-secondary scale-btn"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate("contact");
-                }}
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M6 9H4.5a1 1 0 0 1 0-5H6" />
