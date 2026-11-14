@@ -127,13 +127,8 @@ export function Footer({ onNavigate, onOpenModal, onShowToast }: FooterProps) {
 
           {/* Column 5: Company */}
           <div className="footer-col">
-            <h4 className="footer-col-title">Company</h4>
+            <h4 className="footer-col-title">Other</h4>
             <ul className="footer-links-list">
-              <li>
-                <a href="#about" onClick={(e) => handleLink(e, "home", "about")}>
-                  Vision & Mission
-                </a>
-              </li>
               <li>
                 <a href="/support#contact">
                   Contact
