@@ -135,8 +135,13 @@ export function Footer({ onNavigate, onOpenModal, onShowToast }: FooterProps) {
                 </a>
               </li>
               <li>
-                <a href="#contact" onClick={(e) => handleLink(e, "contact")}>
+                <a href="/support#contact">
                   Contact
+                </a>
+              </li>
+              <li>
+                <a href="/support">
+                  Support
                 </a>
               </li>
             </ul>

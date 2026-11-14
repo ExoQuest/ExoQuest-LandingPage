@@ -7,7 +7,6 @@ import { Footer } from "@/components/layout/Footer";
 import { HomeView } from "@/components/views/HomeView";
 import { ProductsView } from "@/components/views/ProductsView";
 import { SolutionsView } from "@/components/views/SolutionsView";
-import { ContactView } from "@/components/views/ContactView";
 import { LegalModals, ModalType } from "@/components/legal/LegalModals";
 
 export default function HomePage() {
@@ -42,9 +41,14 @@ export default function HomePage() {
     "solutions-communities": { route: "solutions", target: "solutions-communities" },
     "solutions-individuals": { route: "solutions", target: "solutions-individuals" },
     contact: { route: "contact", target: "contact" },
+    support: { route: "support", target: "support" },
   };
 
   const handleNavigate = useCallback((route: NavRoute, targetId?: string) => {
+    if (route === "support" || route === "contact") {
+      window.location.href = route === "contact" ? "/support#contact" : "/support";
+      return;
+    }
     setCurrentRoute(route);
     if (targetId) {
       window.history.pushState(null, "", `#${targetId}`);
@@ -81,6 +85,10 @@ export default function HomePage() {
     const handleHash = () => {
       const hash = window.location.hash.replace("#", "");
       if (!hash) return;
+      if (hash === "contact") {
+        window.location.href = "/support#contact";
+        return;
+      }
       const matched = routeMap[hash];
       if (matched) {
         setCurrentRoute(matched.route);
@@ -129,10 +137,6 @@ export default function HomePage() {
           onNavigate={handleNavigate}
         />
         <SolutionsView isActive={currentRoute === "solutions"} />
-        <ContactView
-          isActive={currentRoute === "contact"}
-          onShowToast={showToast}
-        />
       </main>
 
       {/* ===== MIRRORED FOOTER ===== */}
