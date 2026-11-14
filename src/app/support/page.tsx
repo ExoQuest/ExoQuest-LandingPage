@@ -195,7 +195,7 @@ export default function SupportPage() {
                     >
                       <span>{category.title}</span>
                       <ChevronDown
-                        className={`w-5 h-5 text-slate-400 shrink-0 transition-transform duration-300 ${isCategoryExpanded ? "rotate-180 text-white" : ""
+                        className={`w-4 h-4 text-slate-400 shrink-0 transition-transform duration-300 ${isCategoryExpanded ? "rotate-180 text-white" : ""
                           }`}
                       />
                     </button>
@@ -267,17 +267,17 @@ export default function SupportPage() {
                 isRevese
                 style={{ transformOrigin: "center center" }}
                 springOptions={{ stiffness: 35, damping: 8, mass: 0.2 }}
-                className="h-full flex flex-col rounded-3xl"
+                className="h-full flex flex-col rounded-2xl"
               >
                 <div className="support-card h-full w-full relative overflow-hidden">
                   <Spotlight
                     className="z-10 from-purple-400/20 via-purple-500/5 to-transparent blur-2xl pointer-events-none"
-                    size={260}
+                    size={200}
                     springOptions={{ stiffness: 35, damping: 8, mass: 0.2 }}
                   />
                   <div className="support-card-inner relative z-20">
                     <div className="support-card-icon bg-purple-500/15 border border-purple-500/30 text-purple-400 shadow-lg shadow-purple-500/10">
-                      <Flag className="w-7 h-7" />
+                      <Flag className="w-5 h-5" />
                     </div>
                     <h3 className="support-card-title">
                       Practices Support
@@ -293,7 +293,7 @@ export default function SupportPage() {
                     className="support-card-cta relative z-20 bg-purple-500/10 hover:bg-purple-500/25 border border-purple-500/30 hover:border-purple-400 text-purple-300 hover:text-white"
                   >
                     <span>Visit Practices Support</span>
-                    <ArrowRight className="w-4 h-4 transition-transform hover:translate-x-1" />
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform hover:translate-x-1" />
                   </a>
                 </div>
               </Tilt>
@@ -304,17 +304,17 @@ export default function SupportPage() {
                 isRevese
                 style={{ transformOrigin: "center center" }}
                 springOptions={{ stiffness: 35, damping: 8, mass: 0.2 }}
-                className="h-full flex flex-col rounded-3xl"
+                className="h-full flex flex-col rounded-2xl"
               >
                 <div className="support-card h-full w-full relative overflow-hidden">
                   <Spotlight
                     className="z-10 from-purple-400/20 via-purple-500/5 to-transparent blur-2xl pointer-events-none"
-                    size={260}
+                    size={200}
                     springOptions={{ stiffness: 35, damping: 8, mass: 0.2 }}
                   />
                   <div className="support-card-inner relative z-20">
                     <div className="support-card-icon bg-purple-500/15 border border-purple-500/30 text-purple-400 shadow-lg shadow-purple-500/10">
-                      <Swords className="w-7 h-7" />
+                      <Swords className="w-5 h-5" />
                     </div>
                     <h3 className="support-card-title">
                       Competitions Support
@@ -330,7 +330,7 @@ export default function SupportPage() {
                     className="support-card-cta relative z-20 bg-purple-500/10 hover:bg-purple-500/25 border border-purple-500/30 hover:border-purple-400 text-purple-300 hover:text-white"
                   >
                     <span>Visit Competitions Support</span>
-                    <ArrowRight className="w-4 h-4 transition-transform hover:translate-x-1" />
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform hover:translate-x-1" />
                   </a>
                 </div>
               </Tilt>
@@ -341,17 +341,17 @@ export default function SupportPage() {
                 isRevese
                 style={{ transformOrigin: "center center" }}
                 springOptions={{ stiffness: 35, damping: 8, mass: 0.2 }}
-                className="h-full flex flex-col rounded-3xl"
+                className="h-full flex flex-col rounded-2xl"
               >
                 <div className="support-card h-full w-full relative overflow-hidden">
                   <Spotlight
                     className="z-10 from-purple-400/20 via-purple-500/5 to-transparent blur-2xl pointer-events-none"
-                    size={260}
+                    size={200}
                     springOptions={{ stiffness: 35, damping: 8, mass: 0.2 }}
                   />
                   <div className="support-card-inner relative z-20">
                     <div className="support-card-icon bg-purple-500/15 border border-purple-500/30 text-purple-400 shadow-lg shadow-purple-500/10">
-                      <FileText className="w-7 h-7" />
+                      <FileText className="w-5 h-5" />
                     </div>
                     <h3 className="support-card-title">
                       Writeups Support
@@ -367,7 +367,7 @@ export default function SupportPage() {
                     className="support-card-cta relative z-20 bg-purple-500/10 hover:bg-purple-500/25 border border-purple-500/30 hover:border-purple-400 text-purple-300 hover:text-white"
                   >
                     <span>Visit Writeups Support</span>
-                    <ArrowRight className="w-4 h-4 transition-transform hover:translate-x-1" />
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform hover:translate-x-1" />
                   </a>
                 </div>
               </Tilt>
