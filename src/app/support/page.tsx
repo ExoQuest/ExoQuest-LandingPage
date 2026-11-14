@@ -2,7 +2,7 @@
 
 import React, { useState, useCallback } from "react";
 import Link from "next/link";
-import { DarkVeil } from "@/components/effects/DarkVeil";
+import { GhostFibers } from "@/components/effects/GhostFibers";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { Footer } from "@/components/layout/Footer";
 import { LegalModals, ModalType } from "@/components/legal/LegalModals";
@@ -135,8 +135,20 @@ export default function SupportPage() {
 
   return (
     <div className="relative min-h-screen w-full bg-[var(--bg)] text-[var(--text)] font-sans selection:bg-purple-500/20 selection:text-purple-300 overflow-x-hidden flex flex-col items-center">
-      {/* Background Dark Veil */}
-      <DarkVeil />
+      {/* Background Ghost Fibers */}
+      <div className="fixed inset-0 w-screen h-screen pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+        <GhostFibers
+          glowColor="#8b5cf6"
+          layers={3}
+          twist={1.2}
+          threads={72}
+          fiberStyle="dots"
+          depthOfField={0.85}
+          hoverEffect="focus"
+          intro={true}
+          mouseInteraction={true}
+        />
+      </div>
 
       {/* Global Site Header */}
       <SiteHeader currentRoute="support" />
