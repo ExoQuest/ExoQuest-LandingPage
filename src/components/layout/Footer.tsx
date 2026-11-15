@@ -153,6 +153,9 @@ export function Footer({ onNavigate, onOpenModal, onShowToast }: FooterProps) {
             <button type="button" id="privacy-link" onClick={() => onOpenModal("privacy")}>
               Privacy Policy
             </button>
+            <button type="button" id="cookie-link" onClick={() => onOpenModal("cookie")}>
+              Cookie Policy
+            </button>
             <button type="button" id="refund-link" onClick={() => onOpenModal("refund")}>
               Refund Policy
             </button>

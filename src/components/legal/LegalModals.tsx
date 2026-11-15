@@ -2,7 +2,7 @@
 
 import React, { useEffect } from "react";
 
-export type ModalType = "terms" | "privacy" | "refund" | null;
+export type ModalType = "terms" | "privacy" | "refund" | "cookie" | null;
 
 interface LegalModalsProps {
   activeModal: ModalType;
@@ -285,6 +285,61 @@ export function LegalModals({ activeModal, onClose }: LegalModalsProps) {
 
               <h3>4. Contact Us</h3>
               <p>If you have any questions about our Returns and Refunds Policy, please contact us.</p>
+            </div>
+          </div>
+        </div>
+      )}
+      {/* Cookie Policy Modal */}
+      {activeModal === "cookie" && (
+        <div
+          className="modal-overlay active"
+          id="cookie-modal"
+          aria-hidden={false}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) onClose();
+          }}
+        >
+          <div className="modal" role="dialog" aria-modal="true" aria-labelledby="cookie-title">
+            <button className="modal-close" id="cookie-close" aria-label="Close Cookie Policy" onClick={onClose}>
+              ✕
+            </button>
+            <div className="modal-body">
+              <h2 id="cookie-title">Cookie Policy</h2>
+              <p>Welcome to <strong>ExoQuest</strong>!</p>
+              <p>
+                This Cookie Policy explains how ExoQuest (&quot;we&quot;, &quot;our&quot;, or &quot;platform&quot;) uses cookies and similar tracking technologies when you visit our website, participate in CTF competitions, or access your account services.
+              </p>
+
+              <h3>1. What Are Cookies?</h3>
+              <p>
+                Cookies are small text files placed on your device by your web browser when you visit a website. They help make websites work efficiently, provide secure sessions, and remember your preferences across page reloads.
+              </p>
+
+              <h3>2. Our Approach to Cookies &amp; Privacy</h3>
+              <p>
+                ExoQuest strictly complies with modern data protection standards, including India&apos;s <strong>Digital Personal Data Protection (DPDP) Act, 2023</strong> and global privacy frameworks:
+              </p>
+              <ul>
+                <li><strong>No Advertising or Tracking Cookies:</strong> ExoQuest does not sell, rent, or trade your data, and we do not use third-party advertising or retargeting cookies.</li>
+                <li><strong>Strictly Essential Operation:</strong> We only utilize cookies that are strictly necessary for authentication, session authorization, and anti-CSRF platform protection.</li>
+                <li><strong>Session Continuity:</strong> Certain functional cookies enable seamless navigation across ExoQuest subservices.</li>
+              </ul>
+
+              <h3>3. Cookies We Use</h3>
+              <ul>
+                <li><strong>exo_access_token / access_token:</strong> Authenticated session JSON Web Token (JWT) authorizing API requests. (Duration: 15–60 mins)</li>
+                <li><strong>exo_refresh_token / refresh_token:</strong> Securely extends your session without repeated logins. Issued as HttpOnly. (Duration: 30 days)</li>
+                <li><strong>XSRF-TOKEN:</strong> Anti-Cross-Site Request Forgery security token. (Duration: Session / 24 hours)</li>
+                <li><strong>exo_cookie_consent:</strong> Records your cookie preferences so the banner does not repeatedly prompt you. (Duration: 1 year)</li>
+              </ul>
+
+              <h3>4. Managing Cookies</h3>
+              <p>
+                You can manage cookie settings through your web browser preferences. However, disabling strictly essential cookies will prevent you from signing in or interacting with CTF challenge environments.
+              </p>
+
+              <h3>5. Contact Us</h3>
+              <p>If you have any questions regarding our use of cookies, please contact us at support@exoquest.dev.</p>
             </div>
           </div>
         </div>
