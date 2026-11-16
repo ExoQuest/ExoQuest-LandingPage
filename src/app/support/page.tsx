@@ -192,42 +192,39 @@ export default function LandingSupportPage() {
 
       {/* Centered Main Layout */}
       <main className="support-main w-full min-h-screen relative z-10 pt-28 pb-20 flex flex-col items-center justify-start">
-        <div className="support-container w-full max-w-6xl mx-auto px-4 sm:px-6 flex flex-col items-center">
+        {/* ==================================================== */}
+        {/* HERO SECTION                                         */}
+        {/* ==================================================== */}
+        <section className="support-hero-section w-full max-w-4xl mx-auto px-4 sm:px-6 text-center flex flex-col items-center mb-16 animate-in fade-in slide-in-from-bottom-4 duration-700">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs sm:text-sm font-mono font-medium mb-6 backdrop-blur-md mx-auto">
+          </div>
+          <h1 className="text-3xl sm:text-5xl font-bold tracking-tight bg-gradient-to-r from-white via-purple-100 to-purple-400 bg-clip-text text-transparent">
+            How Can We Help?
+          </h1>
+          <p className="mt-4 mx-auto max-w-2xl text-base sm:text-lg text-gray-400">
+            Shared support for your ExoQuest account, platform sign-in, partnerships, and quick routing to product-specific help centers.
+          </p>
 
-          {/* ==================================================== */}
-          {/* HERO SECTION                                         */}
-          {/* ==================================================== */}
-          <section className="support-hero-section w-full max-w-4xl mx-auto text-center flex flex-col items-center mb-16 animate-in fade-in slide-in-from-bottom-4 duration-700">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs sm:text-sm font-mono font-medium mb-6 backdrop-blur-md mx-auto">
-            </div>
-            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight bg-gradient-to-r from-white via-purple-100 to-purple-400 bg-clip-text text-transparent">
-              How Can We Help?
-            </h1>
-            <p className="mt-4 mx-auto max-w-2xl text-base sm:text-lg text-gray-400">
-              Shared support for your ExoQuest account, platform sign-in, partnerships, and quick routing to product-specific help centers.
-            </p>
-
-            {/* Search */}
-            <div className="mt-8 mx-auto max-w-2xl">
-              <div className="relative flex items-center">
-                <Search className="pointer-events-none absolute left-4 h-5 w-5 text-purple-400" />
-                <input
-                  type="text"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search accounts, SSO, billing, colleges, or platform support..."
-                  className="w-full rounded-xl border border-white/15 bg-white/[0.04] pl-12 pr-24 py-3.5 text-sm text-white placeholder:text-gray-500 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition"
-                />
-                {search && (
-                  <button
-                    type="button"
-                    onClick={() => setSearch("")}
-                    className="absolute right-3 rounded-lg bg-white/10 px-2.5 py-1 text-xs text-gray-300 hover:bg-white/20 transition"
-                  >
-                    Clear
-                  </button>
-                )}
-              </div>
+          {/* Search */}
+          <div className="mt-8 mx-auto max-w-2xl w-full">
+            <div className="relative flex items-center">
+              <Search className="pointer-events-none absolute left-4 h-5 w-5 text-purple-400" />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search accounts, SSO, billing, colleges, or platform support..."
+                className="w-full rounded-xl border border-white/15 bg-white/[0.04] pl-12 pr-24 py-3.5 text-sm text-white placeholder:text-gray-500 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition"
+              />
+              {search && (
+                <button
+                  type="button"
+                  onClick={() => setSearch("")}
+                  className="absolute right-3 rounded-lg bg-white/10 px-2.5 py-1 text-xs text-gray-300 hover:bg-white/20 transition"
+                >
+                  Clear
+                </button>
+              )}
             </div>
           </div>
         </section>
