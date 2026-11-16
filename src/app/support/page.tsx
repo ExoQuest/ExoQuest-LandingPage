@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { GhostFibers } from "@/components/effects/GhostFibers";
-import { SiteHeader } from "@/components/layout/SiteHeader";
+import { SiteHeader, NavRoute } from "@/components/layout/SiteHeader";
 import { Footer } from "@/components/layout/Footer";
 import { LegalModals, ModalType } from "@/components/legal/LegalModals";
 import { useServiceLinks } from "@/config/links";
@@ -11,7 +11,6 @@ import { SUPPORT_CATEGORIES, PLATFORM_DOCUMENTATION } from "@/config/supportData
 import { Tilt } from "@/components/ui/tilt";
 import { Spotlight } from "@/components/ui/spotlight";
 import {
-  Search,
   ChevronDown,
   Mail,
   ShieldCheck,
@@ -130,9 +129,28 @@ const CATEGORY_META: { id: FaqCategory; label: string; icon: React.ComponentType
 ];
 
 export default function LandingSupportPage() {
-  const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState<FaqCategory>("All");
   const [openIds, setOpenIds] = useState<Record<string, boolean>>({ "gen-1": true, "acc-1": true });
+  const [activeModal, setActiveModal] = useState<ModalType>(null);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [toastVisible, setToastVisible] = useState(false);
+
+  const showToast = (msg: string) => {
+    setToastMessage(msg);
+    setToastVisible(true);
+    setTimeout(() => {
+      setToastVisible(false);
+    }, 3200);
+  };
+
+  const handleNavigate = (route: NavRoute, targetId?: string) => {
+    if (route === "support") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    const hash = targetId ? `#${targetId}` : route === "home" ? "" : `#${route}`;
+    window.location.href = `/${hash}`;
+  };
 
   const isProd = process.env.NODE_ENV === "production";
   const practicesUrl = (
@@ -153,18 +171,8 @@ export default function LandingSupportPage() {
   ).replace(/\/$/, "");
 
   const filteredFaqs = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return FAQS.filter((item) => {
-      const catMatch = activeCategory === "All" || item.category === activeCategory;
-      if (!catMatch) return false;
-      if (!q) return true;
-      return (
-        item.question.toLowerCase().includes(q) ||
-        item.answer.some((line) => line.toLowerCase().includes(q)) ||
-        item.category.toLowerCase().includes(q)
-      );
-    });
-  }, [search, activeCategory]);
+    return FAQS.filter((item) => activeCategory === "All" || item.category === activeCategory);
+  }, [activeCategory]);
 
   const toggleItem = (id: string) => {
     setOpenIds((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -195,42 +203,17 @@ export default function LandingSupportPage() {
         {/* ==================================================== */}
         {/* HERO SECTION                                         */}
         {/* ==================================================== */}
-        <section className="support-hero-section w-full max-w-4xl mx-auto px-4 sm:px-6 text-center flex flex-col items-center mb-16 animate-in fade-in slide-in-from-bottom-4 duration-700">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs sm:text-sm font-mono font-medium mb-6 backdrop-blur-md mx-auto">
-          </div>
+        <section className="support-hero-section w-full max-w-4xl mx-auto px-4 sm:px-6 text-center flex flex-col items-center mb-4 sm:mb-6 animate-in fade-in slide-in-from-bottom-4 duration-700">
           <h1 className="text-3xl sm:text-5xl font-bold tracking-tight bg-gradient-to-r from-white via-purple-100 to-purple-400 bg-clip-text text-transparent">
             How Can We Help?
           </h1>
           <p className="mt-4 mx-auto max-w-2xl text-base sm:text-lg text-gray-400">
             Shared support for your ExoQuest account, platform sign-in, partnerships, and quick routing to product-specific help centers.
           </p>
-
-          {/* Search */}
-          <div className="mt-8 mx-auto max-w-2xl w-full">
-            <div className="relative flex items-center">
-              <Search className="pointer-events-none absolute left-4 h-5 w-5 text-purple-400" />
-              <input
-                type="text"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search accounts, SSO, billing, colleges, or platform support..."
-                className="w-full rounded-xl border border-white/15 bg-white/[0.04] pl-12 pr-24 py-3.5 text-sm text-white placeholder:text-gray-500 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition"
-              />
-              {search && (
-                <button
-                  type="button"
-                  onClick={() => setSearch("")}
-                  className="absolute right-3 rounded-lg bg-white/10 px-2.5 py-1 text-xs text-gray-300 hover:bg-white/20 transition"
-                >
-                  Clear
-                </button>
-              )}
-            </div>
-          </div>
         </section>
 
         {/* Product Support Directory */}
-        <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-14 border-b border-white/10">
+        <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-14 border-b border-white/10">
           <div className="mb-8">
             <h2 className="text-2xl font-bold tracking-tight text-white">Product Help Centers</h2>
             <p className="mt-1 text-sm text-gray-400">
@@ -238,53 +221,65 @@ export default function LandingSupportPage() {
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <a
-              href={`${competitionsUrl}/support`}
-              className="group rounded-2xl border border-white/10 bg-white/[0.02] p-6 hover:border-cyan-500/40 hover:bg-cyan-500/[0.04] transition-all"
-            >
-              <div className="flex items-center justify-between">
-                <Trophy className="h-5 w-5 text-cyan-400" />
-                <ExternalLink className="h-4 w-4 text-gray-500 group-hover:text-cyan-300 transition" />
-              </div>
-              <h3 className="mt-4 text-base font-semibold text-white group-hover:text-cyan-300 transition">
-                Competitions Support
-              </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-gray-400">
-                Teams, live CTF rules, dynamic scoring, tiebreakers, and organizer hosting.
-              </p>
-            </a>
+            <Tilt rotationFactor={8} isRevese className="h-full flex flex-col">
+              <a
+                href={`${competitionsUrl}/support`}
+                className="group h-full flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.02] p-6 hover:border-cyan-500/40 hover:bg-cyan-500/[0.04] transition-all"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <Trophy className="h-5 w-5 text-cyan-400" />
+                    <ExternalLink className="h-4 w-4 text-gray-500 group-hover:text-cyan-300 transition" />
+                  </div>
+                  <h3 className="mt-4 text-base font-semibold text-white group-hover:text-cyan-300 transition">
+                    Competitions Support
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-gray-400">
+                    Teams, live CTF rules, dynamic scoring, tiebreakers, and organizer hosting.
+                  </p>
+                </div>
+              </a>
+            </Tilt>
 
-            <a
-              href={`${practicesUrl}/support`}
-              className="group rounded-2xl border border-white/10 bg-white/[0.02] p-6 hover:border-purple-500/40 hover:bg-purple-500/[0.04] transition-all"
-            >
-              <div className="flex items-center justify-between">
-                <Terminal className="h-5 w-5 text-purple-400" />
-                <ExternalLink className="h-4 w-4 text-gray-500 group-hover:text-purple-300 transition" />
-              </div>
-              <h3 className="mt-4 text-base font-semibold text-white group-hover:text-purple-300 transition">
-                Practices Support
-              </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-gray-400">
-                Lab instances, Docker resets, flag formats, hints, XP, and difficulty guides.
-              </p>
-            </a>
+            <Tilt rotationFactor={8} isRevese className="h-full flex flex-col">
+              <a
+                href={`${practicesUrl}/support`}
+                className="group h-full flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.02] p-6 hover:border-purple-500/40 hover:bg-purple-500/[0.04] transition-all"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <Terminal className="h-5 w-5 text-purple-400" />
+                    <ExternalLink className="h-4 w-4 text-gray-500 group-hover:text-purple-300 transition" />
+                  </div>
+                  <h3 className="mt-4 text-base font-semibold text-white group-hover:text-purple-300 transition">
+                    Practices Support
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-gray-400">
+                    Lab instances, Docker resets, flag formats, hints, XP, and difficulty guides.
+                  </p>
+                </div>
+              </a>
+            </Tilt>
 
-            <a
-              href={`${writeupsUrl}/support`}
-              className="group rounded-2xl border border-white/10 bg-white/[0.02] p-6 hover:border-emerald-500/40 hover:bg-emerald-500/[0.04] transition-all"
-            >
-              <div className="flex items-center justify-between">
-                <BookOpen className="h-5 w-5 text-emerald-400" />
-                <ExternalLink className="h-4 w-4 text-gray-500 group-hover:text-emerald-300 transition" />
-              </div>
-              <h3 className="mt-4 text-base font-semibold text-white group-hover:text-emerald-300 transition">
-                Writeups Support
-              </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-gray-400">
-                Markdown formatting, publishing rules, spoiler windows, and content moderation.
-              </p>
-            </a>
+            <Tilt rotationFactor={8} isRevese className="h-full flex flex-col">
+              <a
+                href={`${writeupsUrl}/support`}
+                className="group h-full flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.02] p-6 hover:border-emerald-500/40 hover:bg-emerald-500/[0.04] transition-all"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <BookOpen className="h-5 w-5 text-emerald-400" />
+                    <ExternalLink className="h-4 w-4 text-gray-500 group-hover:text-emerald-300 transition" />
+                  </div>
+                  <h3 className="mt-4 text-base font-semibold text-white group-hover:text-emerald-300 transition">
+                    Writeups Support
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-gray-400">
+                    Markdown formatting, publishing rules, spoiler windows, and content moderation.
+                  </p>
+                </div>
+              </a>
+            </Tilt>
           </div>
         </section>
 
@@ -340,7 +335,7 @@ export default function LandingSupportPage() {
                   <AlertCircle className="mx-auto h-8 w-8 text-purple-400 mb-3" />
                   <p className="text-sm font-medium text-white">No matching questions found</p>
                   <p className="mt-1 text-xs text-gray-400">
-                    Try clearing your search or selecting &ldquo;All Questions&rdquo;.
+                    Try selecting &ldquo;All Questions&rdquo; or another category.
                   </p>
                 </div>
               ) : (
@@ -404,9 +399,9 @@ export default function LandingSupportPage() {
               <div className="mt-6 flex flex-wrap gap-3">
                 <a
                   href="mailto:support@exoquest.dev?subject=ExoQuest%20Platform%20Support"
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-800 px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90 transition"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-transparent px-5 py-2.5 text-sm font-medium text-white hover:bg-white/[0.06] hover:border-white/30 transition"
                 >
-                  <Mail className="h-4 w-4" />
+                  <Mail className="h-4 w-4 text-gray-400" />
                   Email support@exoquest.dev
                 </a>
                 <Link
@@ -438,12 +433,20 @@ export default function LandingSupportPage() {
         </section>
       </main>
 
-      <footer className="border-t border-white/10 bg-black/40 py-8">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
-          <span>ExoQuest Platform &amp; Accounts Support</span>
-          <span>Supported by ExploitX</span>
-        </div>
-      </footer>
+      {/* Global Footer (mirrored from main landing page) */}
+      <Footer
+        onNavigate={handleNavigate}
+        onOpenModal={(modal) => setActiveModal(modal)}
+        onShowToast={showToast}
+      />
+
+      {/* Legal Modals */}
+      <LegalModals activeModal={activeModal} onClose={() => setActiveModal(null)} />
+
+      {/* Toast Notification */}
+      <div id="toast" className={toastVisible ? "show" : ""} aria-live="polite">
+        {toastMessage}
+      </div>
     </div>
   );
 }
