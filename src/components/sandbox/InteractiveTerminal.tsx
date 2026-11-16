@@ -11,21 +11,21 @@ interface TerminalLine {
 }
 
 const sequence: TerminalLine[] = [
-    { prompt: "$", text: "nmap -sV -T4 10.0.42.1", color: "text-[#22c55e]" },
-    { prompt: ">", text: "Scanning target...", color: "text-[#38bdf8]", isOutput: true },
-    { prompt: ">", text: "PORT    STATE  SERVICE  VERSION", color: "text-gray-400", isOutput: true },
-    { prompt: ">", text: "22/tcp  open   ssh      OpenSSH 8.9", color: "text-[#38bdf8]", isOutput: true },
-    { prompt: ">", text: "80/tcp  open   http     nginx 1.24", color: "text-[#38bdf8]", isOutput: true },
-    { prompt: ">", text: "443/tcp open   https    ExoQuest-V2", color: "text-[#38bdf8]", isOutput: true },
-    { prompt: "$", text: "python3 exploit.py --target 10.0.42.1 --port 80", color: "text-[#22c55e]" },
-    { prompt: ">", text: "[*] Connecting to target...", color: "text-[#fbbf24]", isOutput: true },
-    { prompt: ">", text: "[*] Sending payload (stage 1/3)...", color: "text-[#fbbf24]", isOutput: true },
-    { prompt: ">", text: "[+] Buffer overflow triggered", color: "text-[#c084fc]", isOutput: true },
-    { prompt: ">", text: "[+] Shell spawned. Reverse connection active.", color: "text-[#22c55e]", isOutput: true },
-    { prompt: "$", text: "whoami", color: "text-[#22c55e]" },
-    { prompt: ">", text: "root@exoquest-node-7", color: "text-[#fb7185]", isOutput: true },
-    { prompt: "$", text: "cat /root/flag.txt", color: "text-[#22c55e]" },
-    { prompt: ">", text: "EXOQ{Y0U_4R3_4N_3L1T3_H4CK3R}", color: "text-yellow-300", isOutput: true },
+    { prompt: "$", text: "nmap -sV -T4 10.0.42.1", color: "text-emerald-400" },
+    { prompt: ">", text: "Scanning target...", color: "text-sky-300", isOutput: true },
+    { prompt: ">", text: "PORT    STATE  SERVICE  VERSION", color: "text-purple-200/50", isOutput: true },
+    { prompt: ">", text: "22/tcp  open   ssh      OpenSSH 8.9", color: "text-sky-300/90", isOutput: true },
+    { prompt: ">", text: "80/tcp  open   http     nginx 1.24", color: "text-sky-300/90", isOutput: true },
+    { prompt: ">", text: "443/tcp open   https    ExoQuest-V2", color: "text-sky-300/90", isOutput: true },
+    { prompt: "$", text: "python3 exploit.py --target 10.0.42.1 --port 80", color: "text-emerald-400" },
+    { prompt: ">", text: "[*] Connecting to target...", color: "text-amber-300/90", isOutput: true },
+    { prompt: ">", text: "[*] Sending payload (stage 1/3)...", color: "text-amber-300/90", isOutput: true },
+    { prompt: ">", text: "[+] Buffer overflow triggered", color: "text-purple-300 font-semibold drop-shadow-[0_0_8px_rgba(192,132,252,0.4)]", isOutput: true },
+    { prompt: ">", text: "[+] Shell spawned. Reverse connection active.", color: "text-emerald-400 font-semibold drop-shadow-[0_0_8px_rgba(52,211,153,0.35)]", isOutput: true },
+    { prompt: "$", text: "whoami", color: "text-emerald-400" },
+    { prompt: ">", text: "root@exoquest-node-7", color: "text-rose-400 font-medium", isOutput: true },
+    { prompt: "$", text: "cat /root/flag.txt", color: "text-emerald-400" },
+    { prompt: ">", text: "EXOQ{Y0U_4R3_4N_3L1T3_H4CK3R}", color: "text-amber-300 font-bold tracking-wide drop-shadow-[0_0_10px_rgba(252,211,77,0.45)]", isOutput: true },
 ];
 
 export function InteractiveTerminal() {
@@ -106,27 +106,44 @@ export function InteractiveTerminal() {
     }, [lines, currentText]);
 
     return (
-        <div className="rounded-xl border border-[#22262B] bg-[#0A0E14] overflow-hidden h-[445px] w-full max-w-[616px] mx-auto flex flex-col font-mono select-none">
+        <div className="relative rounded-2xl border border-purple-500/25 bg-[#0a0816]/70 backdrop-blur-2xl shadow-[0_20px_50px_rgba(0,0,0,0.65),0_0_35px_rgba(168,85,247,0.14)] overflow-hidden h-[445px] w-full max-w-[616px] mx-auto flex flex-col font-mono select-none transition-all duration-300 hover:border-purple-500/40 hover:shadow-[0_24px_60px_rgba(0,0,0,0.75),0_0_50px_rgba(168,85,247,0.22)]">
+            {/* Top specular reflection hairline */}
+            <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-purple-400/40 to-transparent pointer-events-none z-20" />
+
+            {/* Ambient internal soft purple backlight */}
+            <div className="pointer-events-none absolute -top-12 -right-12 w-48 h-48 bg-purple-600/10 rounded-full blur-3xl z-0" />
+
             {/* Title bar */}
-            <div className="flex items-center h-[38px] border-b border-[#292D34] pr-[22px] bg-[#12161E] shrink-0" style={{ paddingLeft: "10px" }}>
-                <div className="flex items-center gap-[7px]">
-                    <span className="h-3 w-3 rounded-full bg-[#FA2C36]" />
-                    <span className="h-3 w-3 rounded-full bg-[#EFB000]" />
-                    <span className="h-3 w-3 rounded-full bg-[#00C850]" />
+            <div className="relative z-10 flex items-center justify-between h-[40px] border-b border-purple-500/20 pl-[90px] pr-4 sm:pl-[90px] sm:pr-5 bg-[#120e24]/75 backdrop-blur-md shrink-0">
+                <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-[7px]">
+                        <span
+                            style={{
+                                marginLeft: "10px",
+                                width: "12px",
+                                height: "12px",
+                                borderRadius: "50%",
+                                backgroundColor: "red",
+                                display: "inline-block",
+                            }}
+                        />                    <span className="h-3 w-3 rounded-full bg-[#EFB000] shadow-[0_0_6px_rgba(239,176,0,0.5)] transition-transform hover:scale-110" />
+                        <span className="h-3 w-3 rounded-full bg-[#00C850] shadow-[0_0_6px_rgba(0,200,80,0.5)] transition-transform hover:scale-110" />
+                    </div>
+                    <span className="font-mono text-xs text-purple-200/70 font-medium tracking-wide ml-2.5">
+                        operator@exoquest ~ zsh
+                    </span>
                 </div>
-                <span
-                    className="font-mono text-xs text-[#7D8590] font-medium tracking-wide"
-                    style={{ marginLeft: "10px" }}
-                >
-                    operator@exoquest ~ zsh
-                </span>
             </div>
 
             {/* Body */}
             <div
                 ref={containerRef}
-                className="flex-1 overflow-y-auto pr-6 pt-3 pb-3 font-mono text-[13px] leading-[23px] select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-                style={{ paddingLeft: "10px" }}
+                style={{
+                    paddingLeft: "10px",
+                    paddingRight: "28px",
+                    boxSizing: "border-box",
+                }}
+                className="relative flex-1 overflow-y-auto pt-4 pb-5 font-mono text-[13px] leading-[25px] select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
                 <AnimatePresence mode="popLayout">
                     {lines.map((line, i) => (
@@ -135,9 +152,9 @@ export function InteractiveTerminal() {
                             initial={{ opacity: 0, y: 2 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.1 }}
-                            className="min-h-[23px]"
+                            className="min-h-[24px]"
                         >
-                            <span className={line.prompt === "$" ? "text-purple-400 font-semibold" : "text-[#586574]"}>
+                            <span className={line.prompt === "$" ? "text-purple-400 font-bold drop-shadow-[0_0_6px_rgba(192,132,252,0.4)]" : "text-purple-300/40"}>
                                 {line.prompt}{" "}
                             </span>
                             <span className={line.color}>{line.text}</span>
@@ -147,28 +164,28 @@ export function InteractiveTerminal() {
 
                 {/* Currently typing line */}
                 {phase === "typing" && currentIndex < sequence.length && (
-                    <div className="min-h-[23px]">
-                        <span className="text-purple-400 font-semibold">$ </span>
+                    <div className="min-h-[24px]">
+                        <span className="text-purple-400 font-bold drop-shadow-[0_0_6px_rgba(192,132,252,0.4)]">$ </span>
                         <span className={sequence[currentIndex].color}>
                             {currentText}
                         </span>
-                        <span className="inline-block w-[8px] h-[15px] ml-1 bg-[#00C850] animate-pulse align-middle" />
+                        <span className="inline-block w-[8px] h-[15px] ml-1 bg-purple-400 shadow-[0_0_8px_rgba(192,132,252,0.8)] animate-pulse align-middle" />
                     </div>
                 )}
 
                 {/* Idle cursor */}
                 {phase === "idle" && currentIndex < sequence.length && !sequence[currentIndex]?.isOutput && (
-                    <div className="min-h-[23px]">
-                        <span className="text-purple-400 font-semibold">$ </span>
-                        <span className="inline-block w-[8px] h-[15px] ml-1 bg-[#00C850] animate-pulse align-middle" />
+                    <div className="min-h-[24px]">
+                        <span className="text-purple-400 font-bold drop-shadow-[0_0_6px_rgba(192,132,252,0.4)]">$ </span>
+                        <span className="inline-block w-[8px] h-[15px] ml-1 bg-purple-400 shadow-[0_0_8px_rgba(192,132,252,0.8)] animate-pulse align-middle" />
                     </div>
                 )}
 
                 {/* End state cursor */}
                 {currentIndex >= sequence.length && (
-                    <div className="min-h-[23px]">
-                        <span className="text-purple-400 font-semibold">$ </span>
-                        <span className="inline-block w-[8px] h-[15px] ml-1 bg-[#00C850] animate-pulse align-middle" />
+                    <div className="min-h-[24px]">
+                        <span className="text-purple-400 font-bold drop-shadow-[0_0_6px_rgba(192,132,252,0.4)]">$ </span>
+                        <span className="inline-block w-[8px] h-[15px] ml-1 bg-purple-400 shadow-[0_0_8px_rgba(192,132,252,0.8)] animate-pulse align-middle" />
                     </div>
                 )}
             </div>

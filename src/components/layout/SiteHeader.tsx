@@ -85,8 +85,8 @@ export function SiteHeader({ currentRoute, onNavigate }: SiteHeaderProps) {
             onClick={(e) => handleLinkClick(e, "home")}
           >
             <span className="nav-logo-text">
-              <span style={{ color: "var(--accent)" }}>EXO</span>
-              <span style={{ color: "white" }}>QUEST</span>
+              <span style={{ color: "var(--accent)" }}>Exo</span>
+              <span style={{ color: "white" }}>Quest</span>
             </span>
           </div>
 
