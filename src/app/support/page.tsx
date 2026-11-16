@@ -2,6 +2,14 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
+import { GhostFibers } from "@/components/effects/GhostFibers";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { Footer } from "@/components/layout/Footer";
+import { LegalModals, ModalType } from "@/components/legal/LegalModals";
+import { useServiceLinks } from "@/config/links";
+import { SUPPORT_CATEGORIES, PLATFORM_DOCUMENTATION } from "@/config/supportData";
+import { Tilt } from "@/components/ui/tilt";
+import { Spotlight } from "@/components/ui/spotlight";
 import {
   Search,
   ChevronDown,
@@ -163,44 +171,34 @@ export default function LandingSupportPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#050505] text-white font-sans selection:bg-purple-500/30 selection:text-purple-200">
-      {/* Compact Header */}
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#050505]/85 backdrop-blur-md">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 text-lg font-bold tracking-tight">
-            <span>
-              Exo<span className="text-purple-400">Quest</span>
-            </span>
-            <span className="rounded-md border border-purple-500/30 bg-purple-500/10 px-2 py-0.5 text-[11px] font-medium text-purple-300">
-              Support
-            </span>
-          </Link>
-          <div className="flex items-center gap-4 text-xs sm:text-sm">
-            <a
-              href={accountsUrl}
-              className="text-gray-300 hover:text-white transition"
-            >
-              Accounts
-            </a>
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] px-3 py-1.5 text-gray-200 hover:bg-white/[0.08] transition"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              Back to Home
-            </Link>
-          </div>
-        </div>
-      </header>
+    <div className="relative min-h-screen w-full bg-[var(--bg)] text-[var(--text)] font-sans selection:bg-purple-500/20 selection:text-purple-300 overflow-x-hidden flex flex-col items-center">
+      {/* Background Ghost Fibers */}
+      <div className="fixed inset-0 w-screen h-screen pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+        <GhostFibers
+          glowColor="#8b5cf6"
+          layers={3}
+          twist={1.2}
+          threads={72}
+          fiberStyle="dots"
+          depthOfField={0.85}
+          hoverEffect="focus"
+          intro={true}
+          mouseInteraction={true}
+        />
+      </div>
 
-      <main className="flex-1 pb-20">
-      {/* Hero */}
-        <section className="relative overflow-hidden border-b border-white/10 pt-10 pb-14 sm:pt-14 sm:pb-20">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(147,51,234,0.20),transparent_60%)]" />
-          <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-purple-500/30 bg-purple-500/10 px-3.5 py-1 text-xs font-medium tracking-wide text-purple-300 mb-6">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              ExoQuest Platform &amp; Accounts Support
+      {/* Global Site Header */}
+      <SiteHeader currentRoute="support" />
+
+      {/* Centered Main Layout */}
+      <main className="support-main w-full min-h-screen relative z-10 pt-28 pb-20 flex flex-col items-center justify-start">
+        <div className="support-container w-full max-w-6xl mx-auto px-4 sm:px-6 flex flex-col items-center">
+
+          {/* ==================================================== */}
+          {/* HERO SECTION                                         */}
+          {/* ==================================================== */}
+          <section className="support-hero-section w-full max-w-4xl mx-auto text-center flex flex-col items-center mb-16 animate-in fade-in slide-in-from-bottom-4 duration-700">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs sm:text-sm font-mono font-medium mb-6 backdrop-blur-md mx-auto">
             </div>
             <h1 className="text-3xl sm:text-5xl font-bold tracking-tight bg-gradient-to-r from-white via-purple-100 to-purple-400 bg-clip-text text-transparent">
               How Can We Help?

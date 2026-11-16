@@ -103,16 +103,14 @@ textarea {
   background: var(--accent);
 }
 
-/* ===== DARK VEIL CANVAS BACKGROUND ===== */
-#particle-canvas,
-.darkveil-canvas {
+/* ===== GHOST FIBERS BACKGROUND ===== */
+.ghost-fibers-bg {
   position: fixed;
   inset: 0;
   width: 100vw;
   height: 100vh;
   z-index: 0;
   pointer-events: none;
-  opacity: 1;
   display: block;
 }
 
