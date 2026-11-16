@@ -114,20 +114,13 @@ export function InteractiveTerminal() {
             <div className="pointer-events-none absolute -top-12 -right-12 w-48 h-48 bg-purple-600/10 rounded-full blur-3xl z-0" />
 
             {/* Title bar */}
-            <div className="relative z-10 flex items-center justify-between h-[40px] border-b border-purple-500/20 pl-[90px] pr-4 sm:pl-[90px] sm:pr-5 bg-[#120e24]/75 backdrop-blur-md shrink-0">
+            {/* Title bar */}
+            <div className="relative z-10 flex items-center justify-between h-[40px] border-b border-purple-500/20 px-6 bg-[#120e24]/75 backdrop-blur-md shrink-0">
                 <div className="flex items-center gap-2">
-                    <div className="flex items-center gap-[7px]">
-                        <span
-                            style={{
-                                marginLeft: "10px",
-                                width: "12px",
-                                height: "12px",
-                                borderRadius: "50%",
-                                backgroundColor: "red",
-                                display: "inline-block",
-                            }}
-                        />                    <span className="h-3 w-3 rounded-full bg-[#EFB000] shadow-[0_0_6px_rgba(239,176,0,0.5)] transition-transform hover:scale-110" />
-                        <span className="h-3 w-3 rounded-full bg-[#00C850] shadow-[0_0_6px_rgba(0,200,80,0.5)] transition-transform hover:scale-110" />
+                    <div className="flex items-center gap-[6px]">
+                        <span className="w-3 h-3 rounded-full bg-[#FA2C36] shadow-[0_0_6px_rgba(250,44,54,0.5)]" />
+                        <span className="w-3 h-3 rounded-full bg-[#EFB000] shadow-[0_0_6px_rgba(239,176,0,0.5)]" />
+                        <span className="w-3 h-3 rounded-full bg-[#00C850] shadow-[0_0_6px_rgba(0,200,80,0.5)]" />
                     </div>
                     <span className="font-mono text-xs text-purple-200/70 font-medium tracking-wide ml-2.5">
                         operator@exoquest ~ zsh
