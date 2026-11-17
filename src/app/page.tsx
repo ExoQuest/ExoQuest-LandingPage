@@ -8,6 +8,7 @@ import { HomeView } from "@/components/views/HomeView";
 import { ProductsView } from "@/components/views/ProductsView";
 import { SolutionsView } from "@/components/views/SolutionsView";
 import { LegalModals, ModalType } from "@/components/legal/LegalModals";
+import { CookieConsentBanner } from "@/components/legal/CookieConsentBanner";
 
 export default function HomePage() {
   const [currentRoute, setCurrentRoute] = useState<NavRoute>("home");
@@ -165,6 +166,8 @@ export default function HomePage() {
       <div id="toast" className={toastVisible ? "show" : ""} aria-live="polite">
         {toastMessage}
       </div>
+      {/* ===== COOKIE CONSENT BANNER ===== */}
+      <CookieConsentBanner onOpenCookiePolicy={() => setActiveModal("cookie")} />
     </>
   );
 }

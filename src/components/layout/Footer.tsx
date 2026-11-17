@@ -63,6 +63,19 @@ export function Footer({ onNavigate, onOpenModal, onShowToast }: FooterProps) {
                 </svg>
               </a>
               <a
+                href="https://www.linkedin.com/company/exo.quest/home/"
+                className="social-btn"
+                aria-label="LinkedIn"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                  <rect width="4" height="12" x="2" y="9" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg>
+              </a>
+              <a
                 href="https://discord.com/invite/5SxnhdTUtr"
                 className="social-btn"
                 aria-label="Discord"
@@ -152,6 +165,9 @@ export function Footer({ onNavigate, onOpenModal, onShowToast }: FooterProps) {
             </button>
             <button type="button" id="privacy-link" onClick={() => onOpenModal("privacy")}>
               Privacy Policy
+            </button>
+            <button type="button" id="cookie-link" onClick={() => onOpenModal("cookie")}>
+              Cookie Policy
             </button>
             <button type="button" id="refund-link" onClick={() => onOpenModal("refund")}>
               Refund Policy
