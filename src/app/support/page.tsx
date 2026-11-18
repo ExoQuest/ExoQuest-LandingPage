@@ -4,6 +4,7 @@ import React, { useMemo, useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
+  Search,
   ChevronDown,
   Mail,
   ShieldCheck,
@@ -26,7 +27,7 @@ import {
 
 import { SiteHeader, NavRoute } from "@/components/layout/SiteHeader";
 import { Footer } from "@/components/layout/Footer";
-import { DarkVeil } from "@/components/effects/DarkVeil";
+import { GhostFibers } from "@/components/effects/GhostFibers";
 import { LegalModals, ModalType } from "@/components/legal/LegalModals";
 import { useServiceLinks } from "@/config/links";
 
@@ -407,8 +408,20 @@ export default function LandingSupportPage() {
 
   return (
     <>
-      {/* Background Cyber Veil */}
-      <DarkVeil />
+      {/* Background Ghost Fibers */}
+      <div className="fixed inset-0 w-screen h-screen pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+        <GhostFibers
+          glowColor="#8b5cf6"
+          layers={3}
+          twist={1.2}
+          threads={72}
+          fiberStyle="dots"
+          depthOfField={0.85}
+          hoverEffect="focus"
+          intro={true}
+          mouseInteraction={true}
+        />
+      </div>
 
       {/* Premade Site Header */}
       <SiteHeader currentRoute="support" onNavigate={handleNavigate} />
@@ -418,11 +431,11 @@ export default function LandingSupportPage() {
         {/* 1. HERO SECTION & TERMINAL SEARCH                                */}
         {/* ================================================================= */}
         <section className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-8 pb-14 text-center">
-          <h1 className="section-title text-center text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-4">
+          <h1 className="section-title text-center text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight !mb-0">
             Support &amp; <span className="accent-text">Knowledge Hub</span>
           </h1>
 
-          <p className="section-subtitle max-w-2xl mx-auto text-center text-sm sm:text-base leading-relaxed mb-8">
+          <p className="section-subtitle max-w-2xl mx-auto text-center text-sm sm:text-base leading-relaxed !mt-5 sm:!mt-6 !mb-8">
             Clear operational guidance, dynamic container troubleshooting, tournament coordination, and direct support for ethical hackers and academic partners.
           </p>
 
@@ -464,123 +477,7 @@ export default function LandingSupportPage() {
         </section>
 
         {/* ================================================================= */}
-        {/* 2. PRODUCT SUPPORT DIRECTORY (4-PILLAR ECOSYSTEM GATEWAYS)       */}
-        {/* ================================================================= */}
-        <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10">
-          <div className="mb-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 border-b border-[var(--border)] pb-4">
-            <div>
-              <p className="text-xs font-mono uppercase tracking-widest text-[var(--accent)]">
-                Ecosystem Gateways
-              </p>
-              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white mt-1">
-                Product Help Centers
-              </h2>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {/* 1. Practices Gateway */}
-            <a
-              href={`${serviceLinks.practice}/support`}
-              className="group rounded-xl border border-[var(--border)] bg-[hsla(265,25%,11%,0.5)] backdrop-blur-md p-5 hover:border-[var(--accent)] hover:bg-[hsla(265,25%,14%,0.8)] transition-all duration-300 scale-btn flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between">
-                  <div className="p-2 rounded-lg bg-[var(--surface2)] text-[var(--accent)] border border-[var(--border)]">
-                    <Flag className="h-5 w-5" />
-                  </div>
-                </div>
-                <h3 className="mt-4 text-base font-semibold text-white group-hover:text-[var(--accent)] transition">
-                  Practice Platform
-                </h3>
-                <p className="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">
-                  Docker resets, private challenge ports, hints, flag verification, and difficulty benchmarks.
-                </p>
-              </div>
-              <div className="mt-4 pt-3 border-t border-[var(--border)]/60 flex items-center justify-between text-xs text-[var(--text-muted)] group-hover:text-white font-mono">
-                <span>Practices Support</span>
-                <ExternalLink className="h-3.5 w-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" />
-              </div>
-            </a>
-
-            {/* 2. Competitions Gateway */}
-            <a
-              href={`${serviceLinks.competitions}/support`}
-              className="group rounded-xl border border-[var(--border)] bg-[hsla(265,25%,11%,0.5)] backdrop-blur-md p-5 hover:border-[var(--accent)] hover:bg-[hsla(265,25%,14%,0.8)] transition-all duration-300 scale-btn flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between">
-                  <div className="p-2 rounded-lg bg-[var(--surface2)] text-[var(--accent)] border border-[var(--border)]">
-                    <Trophy className="h-5 w-5" />
-                  </div>
-                </div>
-                <h3 className="mt-4 text-base font-semibold text-white group-hover:text-[var(--accent)] transition">
-                  CTF Competitions
-                </h3>
-                <p className="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">
-                  Tournament setup, team invite codes, decay scoring, real-time scoreboards, and tiebreakers.
-                </p>
-              </div>
-              <div className="mt-4 pt-3 border-t border-[var(--border)]/60 flex items-center justify-between text-xs text-[var(--text-muted)] group-hover:text-white font-mono">
-                <span>Tournament Support</span>
-                <ExternalLink className="h-3.5 w-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" />
-              </div>
-            </a>
-
-            {/* 3. Writeups Gateway */}
-            <a
-              href={`${serviceLinks.writeups}/support`}
-              className="group rounded-xl border border-[var(--border)] bg-[hsla(265,25%,11%,0.5)] backdrop-blur-md p-5 hover:border-[var(--accent)] hover:bg-[hsla(265,25%,14%,0.8)] transition-all duration-300 scale-btn flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between">
-                  <div className="p-2 rounded-lg bg-[var(--surface2)] text-[var(--accent)] border border-[var(--border)]">
-                    <BookOpen className="h-5 w-5" />
-                  </div>
-               
-                </div>
-                <h3 className="mt-4 text-base font-semibold text-white group-hover:text-[var(--accent)] transition">
-                  Writeup Archive
-                </h3>
-                <p className="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">
-                  Markdown publishing rules, spoiler embargoes, curation timelines, and researcher rewards.
-                </p>
-              </div>
-              <div className="mt-4 pt-3 border-t border-[var(--border)]/60 flex items-center justify-between text-xs text-[var(--text-muted)] group-hover:text-white font-mono">
-                <span>Writeups Hub</span>
-                <ExternalLink className="h-3.5 w-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" />
-              </div>
-            </a>
-
-            {/* 4. Accounts & SSO Gateway */}
-            <a
-              href={`${accountsUrl}/support`}
-              className="group rounded-xl border border-[var(--border)] bg-[hsla(265,25%,11%,0.5)] backdrop-blur-md p-5 hover:border-[var(--accent)] hover:bg-[hsla(265,25%,14%,0.8)] transition-all duration-300 scale-btn flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between">
-                  <div className="p-2 rounded-lg bg-[var(--surface2)] text-[var(--accent)] border border-[var(--border)]">
-                    <UserCheck className="h-5 w-5" />
-                  </div>
-          
-                </div>
-                <h3 className="mt-4 text-base font-semibold text-white group-hover:text-[var(--accent)] transition">
-                  Accounts &amp; Identity
-                </h3>
-                <p className="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">
-                  SSO tokens, password recovery, session revocation, handle synchronization, and privacy exports.
-                </p>
-              </div>
-              <div className="mt-4 pt-3 border-t border-[var(--border)]/60 flex items-center justify-between text-xs text-[var(--text-muted)] group-hover:text-white font-mono">
-                <span>Accounts Dashboard</span>
-                <ExternalLink className="h-3.5 w-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" />
-              </div>
-            </a>
-          </div>
-        </section>
-
-        {/* ================================================================= */}
-        {/* 3. FAQ KNOWLEDGE BASE SECTION                                    */}
+        {/* 2. FAQ KNOWLEDGE BASE SECTION                                    */}
         {/* ================================================================= */}
         <section id="faq-section" className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12">
           {/* Section Heading */}
@@ -776,6 +673,122 @@ export default function LandingSupportPage() {
                 })
               )}
             </div>
+          </div>
+        </section>
+
+        {/* ================================================================= */}
+        {/* 3. PRODUCT SUPPORT DIRECTORY (4-PILLAR ECOSYSTEM GATEWAYS)       */}
+        {/* ================================================================= */}
+        <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10">
+          <div className="mb-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 border-b border-[var(--border)] pb-4">
+            <div>
+              <p className="text-xs font-mono uppercase tracking-widest text-[var(--accent)]">
+                Ecosystem Gateways
+              </p>
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white mt-1">
+                Product Help Centers
+              </h2>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {/* 1. Practices Gateway */}
+            <a
+              href={`${serviceLinks.practice}/support`}
+              className="group rounded-xl border border-[var(--border)] bg-[hsla(265,25%,11%,0.5)] backdrop-blur-md p-5 hover:border-[var(--accent)] hover:bg-[hsla(265,25%,14%,0.8)] transition-all duration-300 scale-btn flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex items-center justify-between">
+                  <div className="p-2 rounded-lg bg-[var(--surface2)] text-[var(--accent)] border border-[var(--border)]">
+                    <Flag className="h-5 w-5" />
+                  </div>
+                </div>
+                <h3 className="mt-4 text-base font-semibold text-white group-hover:text-[var(--accent)] transition">
+                  Practice Platform
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">
+                  Docker resets, private challenge ports, hints, flag verification, and difficulty benchmarks.
+                </p>
+              </div>
+              <div className="mt-4 pt-3 border-t border-[var(--border)]/60 flex items-center justify-between text-xs text-[var(--text-muted)] group-hover:text-white font-mono">
+                <span>Practices Support</span>
+                <ExternalLink className="h-3.5 w-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" />
+              </div>
+            </a>
+
+            {/* 2. Competitions Gateway */}
+            <a
+              href={`${serviceLinks.competitions}/support`}
+              className="group rounded-xl border border-[var(--border)] bg-[hsla(265,25%,11%,0.5)] backdrop-blur-md p-5 hover:border-[var(--accent)] hover:bg-[hsla(265,25%,14%,0.8)] transition-all duration-300 scale-btn flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex items-center justify-between">
+                  <div className="p-2 rounded-lg bg-[var(--surface2)] text-[var(--accent)] border border-[var(--border)]">
+                    <Trophy className="h-5 w-5" />
+                  </div>
+                </div>
+                <h3 className="mt-4 text-base font-semibold text-white group-hover:text-[var(--accent)] transition">
+                  CTF Competitions
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">
+                  Tournament setup, team invite codes, decay scoring, real-time scoreboards, and tiebreakers.
+                </p>
+              </div>
+              <div className="mt-4 pt-3 border-t border-[var(--border)]/60 flex items-center justify-between text-xs text-[var(--text-muted)] group-hover:text-white font-mono">
+                <span>Tournament Support</span>
+                <ExternalLink className="h-3.5 w-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" />
+              </div>
+            </a>
+
+            {/* 3. Writeups Gateway */}
+            <a
+              href={`${serviceLinks.writeups}/support`}
+              className="group rounded-xl border border-[var(--border)] bg-[hsla(265,25%,11%,0.5)] backdrop-blur-md p-5 hover:border-[var(--accent)] hover:bg-[hsla(265,25%,14%,0.8)] transition-all duration-300 scale-btn flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex items-center justify-between">
+                  <div className="p-2 rounded-lg bg-[var(--surface2)] text-[var(--accent)] border border-[var(--border)]">
+                    <BookOpen className="h-5 w-5" />
+                  </div>
+               
+                </div>
+                <h3 className="mt-4 text-base font-semibold text-white group-hover:text-[var(--accent)] transition">
+                  Writeup Archive
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">
+                  Markdown publishing rules, spoiler embargoes, curation timelines, and researcher rewards.
+                </p>
+              </div>
+              <div className="mt-4 pt-3 border-t border-[var(--border)]/60 flex items-center justify-between text-xs text-[var(--text-muted)] group-hover:text-white font-mono">
+                <span>Writeups Hub</span>
+                <ExternalLink className="h-3.5 w-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" />
+              </div>
+            </a>
+
+            {/* 4. Accounts & SSO Gateway */}
+            <a
+              href={`${accountsUrl}/support`}
+              className="group rounded-xl border border-[var(--border)] bg-[hsla(265,25%,11%,0.5)] backdrop-blur-md p-5 hover:border-[var(--accent)] hover:bg-[hsla(265,25%,14%,0.8)] transition-all duration-300 scale-btn flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex items-center justify-between">
+                  <div className="p-2 rounded-lg bg-[var(--surface2)] text-[var(--accent)] border border-[var(--border)]">
+                    <UserCheck className="h-5 w-5" />
+                  </div>
+          
+                </div>
+                <h3 className="mt-4 text-base font-semibold text-white group-hover:text-[var(--accent)] transition">
+                  Accounts &amp; Identity
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">
+                  SSO tokens, password recovery, session revocation, handle synchronization, and privacy exports.
+                </p>
+              </div>
+              <div className="mt-4 pt-3 border-t border-[var(--border)]/60 flex items-center justify-between text-xs text-[var(--text-muted)] group-hover:text-white font-mono">
+                <span>Accounts Dashboard</span>
+                <ExternalLink className="h-3.5 w-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" />
+              </div>
+            </a>
           </div>
         </section>
 
