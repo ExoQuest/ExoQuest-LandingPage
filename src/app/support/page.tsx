@@ -6,6 +6,9 @@ import { motion } from "framer-motion";
 import {
   Search,
   ChevronDown,
+  ChevronUp,
+  ChevronLeft,
+  ChevronRight,
   Mail,
   ShieldCheck,
   UserCheck,
@@ -278,11 +281,19 @@ const DISPATCH_CHECKLIST = [
 export default function LandingSupportPage() {
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState<FaqCategory>("all");
+  const [currentPage, setCurrentPage] = useState(1);
+  const ITEMS_PER_PAGE = 10;
   const [openIds, setOpenIds] = useState<Record<string, boolean>>({
     "gen-1": true,
     "acc-1": true,
     "prac-1": true,
   });
+  const [searchResultOpenIds, setSearchResultOpenIds] = useState<Record<string, boolean>>({});
+
+  // Reset pagination to page 1 whenever category changes
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [activeCategory]);
 
   // Modal, Toast & Dispatch Form State
   const [activeModal, setActiveModal] = useState<ModalType>(null);
@@ -360,28 +371,63 @@ export default function LandingSupportPage() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [search]);
 
-  // Filtered FAQ Items
-  const filteredFaqs = useMemo(() => {
+  // Main FAQ accordion items - filtered solely by active category tab (independent of search)
+  const mainFaqs = useMemo(() => {
+    if (activeCategory === "all") return FAQS;
+    return FAQS.filter((item) => item.category === activeCategory);
+  }, [activeCategory]);
+
+  const totalPages = Math.ceil(mainFaqs.length / ITEMS_PER_PAGE);
+
+  // Paginated questions when total questions exceed 10
+  const paginatedFaqs = useMemo(() => {
+    if (mainFaqs.length <= ITEMS_PER_PAGE) return mainFaqs;
+    const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+    return mainFaqs.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+  }, [mainFaqs, currentPage]);
+
+  // Live search results displayed directly beneath the search bar
+  const searchResults = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return FAQS.filter((item) => {
-      const catMatch = activeCategory === "all" || item.category === activeCategory;
-      if (!catMatch) return false;
-      if (!q) return true;
-      return (
-        item.question.toLowerCase().includes(q) ||
-        item.answer.some((line) => line.toLowerCase().includes(q)) ||
-        item.categoryBadge.toLowerCase().includes(q)
-      );
-    });
-  }, [search, activeCategory]);
+    if (!q) return [];
+    return FAQS.filter((item) =>
+      item.question.toLowerCase().includes(q) ||
+      item.answer.some((line) => line.toLowerCase().includes(q)) ||
+      item.category.toLowerCase().includes(q) ||
+      item.categoryBadge.toLowerCase().includes(q)
+    );
+  }, [search]);
 
   const toggleItem = (id: string) => {
     setOpenIds((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
+  const toggleSearchResultItem = (id: string) => {
+    setSearchResultOpenIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const jumpToFaq = (id: string, category: Exclude<FaqCategory, "all">) => {
+    setActiveCategory(category);
+    const targetFaqs = FAQS.filter((f) => f.category === category);
+    const itemIndex = targetFaqs.findIndex((f) => f.id === id);
+    if (itemIndex !== -1) {
+      const targetPage = Math.floor(itemIndex / ITEMS_PER_PAGE) + 1;
+      setCurrentPage(targetPage);
+    }
+    setOpenIds((prev) => ({ ...prev, [id]: true }));
+    setTimeout(() => {
+      const el = document.getElementById(`faq-item-${id}`);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+      } else {
+        document.getElementById("faq-section")?.scrollIntoView({ behavior: "smooth" });
+      }
+    }, 120);
+  };
+
   const expandAll = () => {
     const allOpen: Record<string, boolean> = {};
-    filteredFaqs.forEach((f) => {
+    mainFaqs.forEach((f) => {
       allOpen[f.id] = true;
     });
     setOpenIds(allOpen);
@@ -463,6 +509,158 @@ export default function LandingSupportPage() {
                 </button>
               )}
             </div>
+
+            {/* Search Results Panel - Renders directly below the search bar */}
+            {search.trim().length > 0 && (
+              <div className="mt-3 rounded-2xl border border-[var(--accent)]/30 bg-[hsla(265,25%,11%,0.95)] p-4 backdrop-blur-xl shadow-2xl text-left animate-in fade-in zoom-in-95 duration-200">
+                <div className="flex items-center justify-between pb-3 border-b border-[var(--border)] text-xs font-mono">
+                  <span className="text-[var(--accent)] flex items-center gap-2">
+                    <span>SEARCH RESULTS ({searchResults.length})</span>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setSearch("")}
+                    className="text-[var(--text-muted)] hover:text-white transition flex items-center gap-1 cursor-pointer"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                    <span>Clear</span>
+                  </button>
+                </div>
+
+                {searchResults.length === 0 ? (
+                  <div className="py-4 text-center">
+                    <div className="inline-flex items-center justify-center p-2 rounded-xl bg-[var(--surface2)] border border-[var(--border)] text-[var(--accent)] mb-2">
+                      <AlertCircle className="h-5 w-5" />
+                    </div>
+                    <p className="text-sm font-semibold text-white">No exact matches found for &ldquo;{search}&rdquo;</p>
+                    <p className="text-xs text-[var(--text-muted)] mt-1 max-w-md mx-auto">
+                      We couldn&apos;t find an exact match for your search. Try another keyword or explore these popular recommended FAQs:
+                    </p>
+
+                    {/* Interactive Recommended FAQs */}
+                    <div className="mt-4 border-t border-[var(--border)] pt-4 text-left">
+                      <div className="flex items-center justify-between mb-3 px-1">
+                        <span className="text-xs font-mono uppercase tracking-wider text-[var(--accent)] flex items-center gap-1.5">
+                          <Sparkles className="h-3.5 w-3.5" />
+                          <span>Recommended FAQs to Read</span>
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setSearch("")}
+                          className="text-[11px] font-mono text-[var(--text-muted)] hover:text-white transition flex items-center gap-1 cursor-pointer"
+                        >
+                          <RotateCcw className="h-3 w-3" />
+                          <span>Reset search</span>
+                        </button>
+                      </div>
+
+                      <div className="space-y-2 max-h-[280px] overflow-y-auto pr-1">
+                        {FAQS.slice(0, 4).map((rec) => {
+                          const isRecOpen = !!searchResultOpenIds[rec.id];
+                          return (
+                            <div
+                              key={`rec-${rec.id}`}
+                              className="rounded-xl border border-[var(--border)] bg-[hsla(265,25%,14%,0.4)] p-3 hover:border-[var(--border-hover)] transition"
+                            >
+                              <div className="flex items-start justify-between gap-3">
+                                <div className="flex-1">
+                                  <div className="flex items-center gap-2 mb-1">
+                                    <span className="rounded border border-[var(--border)] bg-[var(--surface2)] px-1.5 py-0.5 text-[9px] font-mono font-semibold tracking-wider text-[var(--accent)]">
+                                      {rec.categoryBadge}
+                                    </span>
+                                    <span className="text-[10px] font-mono text-[var(--text-muted)]">{rec.category}</span>
+                                  </div>
+                                  <h4 className="text-xs sm:text-sm font-medium text-white">{rec.question}</h4>
+                                </div>
+                                <button
+                                  type="button"
+                                  onClick={() => toggleSearchResultItem(rec.id)}
+                                  className="p-1 rounded-lg text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-white/[0.05] transition shrink-0 cursor-pointer"
+                                  title={isRecOpen ? "Collapse answer" : "Read answer"}
+                                >
+                                  {isRecOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                                </button>
+                              </div>
+
+                              {isRecOpen && (
+                                <div className="mt-2.5 border-t border-[var(--border)] pt-2.5 text-xs text-gray-300 space-y-1.5 leading-relaxed">
+                                  {rec.answer.map((para, idx) => (
+                                    <p key={idx}>{para}</p>
+                                  ))}
+                                  <div className="pt-1 flex justify-end">
+                                    <button
+                                      type="button"
+                                      onClick={() => jumpToFaq(rec.id, rec.category)}
+                                      className="text-[11px] font-mono text-[var(--accent)] hover:underline flex items-center gap-1 transition cursor-pointer"
+                                    >
+                                      <span>View in Questions Tab</span>
+                                      <span>↓</span>
+                                    </button>
+                                  </div>
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="mt-3 max-h-[380px] overflow-y-auto space-y-2.5 pr-1">
+                    {searchResults.map((item) => {
+                      const isSearchResultOpen = !!searchResultOpenIds[item.id];
+                      return (
+                        <div
+                          key={`search-res-${item.id}`}
+                          className="rounded-xl border border-[var(--border)] bg-[hsla(265,25%,14%,0.4)] p-3.5 hover:border-[var(--border-hover)] transition"
+                        >
+                          <div className="flex items-start justify-between gap-3">
+                            <div className="flex-1">
+                              <div className="flex items-center gap-2 mb-1.5">
+                                <span className="rounded border border-[var(--border)] bg-[var(--surface2)] px-1.5 py-0.5 text-[9px] font-mono font-semibold tracking-wider text-[var(--accent)]">
+                                  {item.categoryBadge}
+                                </span>
+                                <span className="text-[10px] font-mono text-[var(--text-muted)]">{item.category}</span>
+                              </div>
+                              <h3 className="text-sm font-medium text-white">{item.question}</h3>
+                            </div>
+                            <div className="flex items-center gap-1.5 shrink-0">
+                              <button
+                                type="button"
+                                onClick={() => toggleSearchResultItem(item.id)}
+                                className="p-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-white/[0.05] transition text-xs font-mono cursor-pointer"
+                                title={isSearchResultOpen ? "Collapse answer" : "Read answer here"}
+                              >
+                                {isSearchResultOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                              </button>
+                            </div>
+                          </div>
+
+                          {isSearchResultOpen && (
+                            <div className="mt-3 border-t border-[var(--border)] pt-3 text-xs text-gray-300 space-y-2 leading-relaxed">
+                              {item.answer.map((para, idx) => (
+                                <p key={idx}>{para}</p>
+                              ))}
+                            </div>
+                          )}
+
+                          <div className="mt-2.5 flex items-center justify-end">
+                            <button
+                              type="button"
+                              onClick={() => jumpToFaq(item.id, item.category)}
+                              className="text-[11px] font-mono text-[var(--accent)] hover:underline flex items-center gap-1 transition cursor-pointer"
+                            >
+                              <span>View in Questions Tab</span>
+                              <span>↓</span>
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            )}
 
             {/* Quick stats counter */}
             <div className="mt-3 flex items-center justify-end px-2 text-xs font-mono text-[var(--text-muted)]">
@@ -553,19 +751,16 @@ export default function LandingSupportPage() {
                 })}
               </div>
 
-              {/* Reset filter tip if search active */}
-              {(search || activeCategory !== "all") && (
+              {/* Reset filter tip if activeCategory is filtered */}
+              {activeCategory !== "all" && (
                 <div className="pt-3">
                   <button
                     type="button"
-                    onClick={() => {
-                      setSearch("");
-                      setActiveCategory("all");
-                    }}
-                    className="w-full flex items-center justify-center gap-2 rounded-lg border border-[var(--border)] py-2 text-xs font-mono text-[var(--text-muted)] hover:text-white hover:border-[var(--accent)] transition"
+                    onClick={() => setActiveCategory("all")}
+                    className="w-full flex items-center justify-center gap-2 rounded-lg border border-[var(--border)] py-2 text-xs font-mono text-[var(--text-muted)] hover:text-white hover:border-[var(--accent)] transition cursor-pointer"
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
-                    Reset all filters
+                    Reset category filter
                   </button>
                 </div>
               )}
@@ -573,55 +768,26 @@ export default function LandingSupportPage() {
 
             {/* FAQ Accordion List */}
             <div className="lg:col-span-8 space-y-3">
-              {filteredFaqs.length === 0 ? (
+              {mainFaqs.length === 0 ? (
                 <div className="rounded-xl border border-[var(--border)] bg-[hsla(265,25%,11%,0.5)] p-8 text-center backdrop-blur-md">
                   <AlertCircle className="mx-auto h-8 w-8 text-[var(--accent)] mb-3" />
-                  <p className="text-base font-semibold text-white">No results found for &ldquo;{search}&rdquo;</p>
-                  <p className="mt-1 text-xs text-[var(--text-muted)] max-w-sm mx-auto">
-                    We couldn&apos;t find an exact match in knowledge FAQs. Try clearing your search or explore these recommended questions:
-                  </p>
+                  <p className="text-base font-semibold text-white">No questions in this category yet.</p>
                   <button
                     type="button"
-                    onClick={() => {
-                      setSearch("");
-                      setActiveCategory("all");
-                    }}
-                    className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface2)] px-3.5 py-1.5 text-xs font-mono text-white hover:border-[var(--accent)] transition"
+                    onClick={() => setActiveCategory("all")}
+                    className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface2)] px-3.5 py-1.5 text-xs font-mono text-white hover:border-[var(--accent)] transition cursor-pointer"
                   >
                     <RotateCcw className="h-3 w-3" />
-                    Reset Search
+                    View All Categories
                   </button>
-
-                  {/* Recommended Questions Section */}
-                  <div className="mt-8 text-left border-t border-[var(--border)] pt-5">
-                    <p className="text-xs font-mono uppercase tracking-wider text-[var(--accent)] mb-3 flex items-center gap-2">
-                      <Sparkles className="h-3.5 w-3.5" />
-                      Recommended FAQs
-                    </p>
-                    <div className="space-y-2">
-                      {FAQS.slice(0, 3).map((rec) => (
-                        <div
-                          key={`rec-${rec.id}`}
-                          onClick={() => {
-                            setSearch("");
-                            setActiveCategory("all");
-                            setOpenIds((prev) => ({ ...prev, [rec.id]: true }));
-                          }}
-                          className="p-3 rounded-xl border border-[var(--border)] bg-[hsla(265,25%,14%,0.4)] hover:border-[var(--border-hover)] cursor-pointer transition text-xs flex items-center justify-between"
-                        >
-                          <span className="font-medium text-white">{rec.question}</span>
-                          <span className="text-[10px] font-mono text-[var(--accent)] ml-2">View Answer →</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
                 </div>
               ) : (
-                filteredFaqs.map((item) => {
+                paginatedFaqs.map((item) => {
                   const isOpen = !!openIds[item.id];
                   return (
                     <div
                       key={item.id}
+                      id={`faq-item-${item.id}`}
                       className={`rounded-xl border transition-all duration-200 backdrop-blur-md ${
                         isOpen
                           ? "border-[var(--border-hover)] bg-[hsla(265,25%,14%,0.6)]"
@@ -671,6 +837,64 @@ export default function LandingSupportPage() {
                     </div>
                   );
                 })
+              )}
+
+              {/* Pagination Controls - displayed if all questions are above 10 */}
+              {totalPages > 1 && (
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 mt-4 border-t border-[var(--border)] text-xs font-mono">
+                  <span className="text-[var(--text-muted)]">
+                    Showing <span className="text-white font-semibold">{(currentPage - 1) * ITEMS_PER_PAGE + 1}</span>–<span className="text-white font-semibold">{Math.min(currentPage * ITEMS_PER_PAGE, mainFaqs.length)}</span> of <span className="text-white font-semibold">{mainFaqs.length}</span> questions
+                  </span>
+
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      disabled={currentPage === 1}
+                      onClick={() => {
+                        setCurrentPage((p) => Math.max(1, p - 1));
+                        document.getElementById("faq-section")?.scrollIntoView({ behavior: "smooth" });
+                      }}
+                      className="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface2)] text-[var(--text-muted)] hover:text-white hover:border-[var(--accent)] disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer flex items-center gap-1"
+                    >
+                      <ChevronLeft className="h-3.5 w-3.5" />
+                      <span>Prev</span>
+                    </button>
+
+                    {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageIdx) => {
+                      const isActive = pageIdx === currentPage;
+                      return (
+                        <button
+                          key={pageIdx}
+                          type="button"
+                          onClick={() => {
+                            setCurrentPage(pageIdx);
+                            document.getElementById("faq-section")?.scrollIntoView({ behavior: "smooth" });
+                          }}
+                          className={`h-8 w-8 rounded-lg font-mono text-xs font-bold transition flex items-center justify-center cursor-pointer ${
+                            isActive
+                              ? "bg-[var(--accent)] text-white shadow-lg shadow-[var(--accent)]/30 border border-[var(--accent)]"
+                              : "border border-[var(--border)] bg-[hsla(265,25%,11%,0.4)] text-[var(--text-muted)] hover:text-white hover:border-[var(--accent)]"
+                          }`}
+                        >
+                          {pageIdx}
+                        </button>
+                      );
+                    })}
+
+                    <button
+                      type="button"
+                      disabled={currentPage === totalPages}
+                      onClick={() => {
+                        setCurrentPage((p) => Math.min(totalPages, p + 1));
+                        document.getElementById("faq-section")?.scrollIntoView({ behavior: "smooth" });
+                      }}
+                      className="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface2)] text-[var(--text-muted)] hover:text-white hover:border-[var(--accent)] disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer flex items-center gap-1"
+                    >
+                      <span>Next</span>
+                      <ChevronRight className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </div>
               )}
             </div>
           </div>
@@ -879,7 +1103,7 @@ export default function LandingSupportPage() {
                     </svg>
                   </a>
                   <a
-                    href="https://www.linkedin.com/company/exo.quest/home/"
+                    href="https://www.linkedin.com/company/exo.quest/posts/"
                     className="social-btn"
                     aria-label="LinkedIn"
                     target="_blank"
@@ -890,15 +1114,9 @@ export default function LandingSupportPage() {
                       width="18"
                       height="18"
                       viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
+                      fill="currentColor"
                     >
-                      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                      <rect width="4" height="12" x="2" y="9" />
-                      <circle cx="4" cy="4" r="2" />
+                      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
                     </svg>
                   </a>
                   <a
