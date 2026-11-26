@@ -1,14 +1,14 @@
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
-import { DarkVeil } from "@/components/effects/DarkVeil";
+import { GhostFibers } from "@/components/effects/GhostFibers";
 import { SiteHeader, NavRoute } from "@/components/layout/SiteHeader";
 import { Footer } from "@/components/layout/Footer";
 import { HomeView } from "@/components/views/HomeView";
 import { ProductsView } from "@/components/views/ProductsView";
 import { SolutionsView } from "@/components/views/SolutionsView";
-import { ContactView } from "@/components/views/ContactView";
 import { LegalModals, ModalType } from "@/components/legal/LegalModals";
+import { CookieConsentBanner } from "@/components/legal/CookieConsentBanner";
 
 export default function HomePage() {
   const [currentRoute, setCurrentRoute] = useState<NavRoute>("home");
@@ -42,9 +42,14 @@ export default function HomePage() {
     "solutions-communities": { route: "solutions", target: "solutions-communities" },
     "solutions-individuals": { route: "solutions", target: "solutions-individuals" },
     contact: { route: "contact", target: "contact" },
+    support: { route: "support", target: "support" },
   };
 
   const handleNavigate = useCallback((route: NavRoute, targetId?: string) => {
+    if (route === "support" || route === "contact") {
+      window.location.href = route === "contact" ? "/support#contact" : "/support";
+      return;
+    }
     setCurrentRoute(route);
     if (targetId) {
       window.history.pushState(null, "", `#${targetId}`);
@@ -81,6 +86,10 @@ export default function HomePage() {
     const handleHash = () => {
       const hash = window.location.hash.replace("#", "");
       if (!hash) return;
+      if (hash === "contact") {
+        window.location.href = "/support#contact";
+        return;
+      }
       const matched = routeMap[hash];
       if (matched) {
         setCurrentRoute(matched.route);
@@ -111,8 +120,20 @@ export default function HomePage() {
 
   return (
     <>
-      {/* ===== DARK VEIL BACKGROUND ===== */}
-      <DarkVeil />
+      {/* ===== GHOST FIBERS BACKGROUND ===== */}
+      <div className="fixed inset-0 w-screen h-screen pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+        <GhostFibers
+          glowColor="#8b5cf6"
+          layers={3}
+          twist={1.2}
+          threads={72}
+          fiberStyle="dots"
+          depthOfField={0.85}
+          hoverEffect="focus"
+          intro={true}
+          mouseInteraction={true}
+        />
+      </div>
 
       {/* ===== SITE HEADER ===== */}
       <SiteHeader currentRoute={currentRoute} onNavigate={handleNavigate} />
@@ -129,10 +150,6 @@ export default function HomePage() {
           onNavigate={handleNavigate}
         />
         <SolutionsView isActive={currentRoute === "solutions"} />
-        <ContactView
-          isActive={currentRoute === "contact"}
-          onShowToast={showToast}
-        />
       </main>
 
       {/* ===== MIRRORED FOOTER ===== */}
@@ -149,6 +166,8 @@ export default function HomePage() {
       <div id="toast" className={toastVisible ? "show" : ""} aria-live="polite">
         {toastMessage}
       </div>
+      {/* ===== COOKIE CONSENT BANNER ===== */}
+      <CookieConsentBanner onOpenCookiePolicy={() => setActiveModal("cookie")} />
     </>
   );
 }

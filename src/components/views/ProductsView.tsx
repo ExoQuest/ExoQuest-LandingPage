@@ -3,6 +3,9 @@
 import React, { useState, useEffect } from "react";
 import { NavRoute } from "../layout/SiteHeader";
 import AnimatedList from "@/components/effects/AnimatedList";
+import { Plus } from "lucide-react";
+import { useServiceLinks } from "@/config/links";
+import { Tilt } from "@/components/ui/tilt";
 
 interface ProductsViewProps {
   isActive: boolean;
@@ -91,6 +94,7 @@ const ADDON_SERVICES: AddonService[] = [
 
 export function ProductsView({ isActive, onNavigate }: ProductsViewProps) {
   const [isAddonsOpen, setIsAddonsOpen] = useState(false);
+  const links = useServiceLinks();
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -114,167 +118,149 @@ export function ProductsView({ isActive, onNavigate }: ProductsViewProps) {
 
         <div className="products-grid">
           {/* Card 1: Practice Platform */}
-          <div className="product-card" id="products-practice">
-            <div>
-              <div className="product-top-row">
-                <span className="product-badge-pill">CTF</span>
+          <Tilt rotationFactor={8} isRevese className="h-full flex flex-col">
+            <div className="product-card h-full" id="products-practice">
+              <div>
+                <h3 className="product-title">Practice Platform</h3>
+                <p className="product-tagline">// Hands-On Vulnerability Mastery</p>
+                <p className="product-desc">
+                  A platform where users can practice cybersecurity through CTF challenges, compete in contests, solve real-world security problems, and improve their skills through hands-on learning.
+                </p>
+
+                <ul className="product-features-list">
+                  <li className="product-feature-item">
+                    <span className="product-feature-bullet">▸</span>
+                    <span className="product-feature-text">
+                      <strong>7+ Challenge Categories:</strong> Web, Reverse Engineering, Pwn, Cryptography, Digital Forensics, Cloud, and OSINT.
+                    </span>
+                  </li>
+                  <li className="product-feature-item">
+                    <span className="product-feature-bullet">▸</span>
+                    <span className="product-feature-text">
+                      <strong>On-Demand Sandboxes:</strong> Practice real-world security scenarios with guided hints, hands-on tasks, and practical learning.
+                    </span>
+                  </li>
+                  <li className="product-feature-item">
+                    <span className="product-feature-bullet">▸</span>
+                    <span className="product-feature-text">
+                      <strong>Track Your Progress:</strong>  Earn points, improve your skills, climb rankings, and track your journey through cybersecurity.
+                    </span>
+                  </li>
+                </ul>
               </div>
-              <h3 className="product-title">Practice Platform</h3>
-              <p className="product-tagline">// Hands-On Vulnerability Mastery</p>
-              <p className="product-desc">
-                A platform where users can practice cybersecurity through CTF challenges, compete in contests, solve real-world security problems, and improve their skills through hands-on learning.
-              </p>
 
-              <ul className="product-features-list">
-                <li className="product-feature-item">
-                  <span className="product-feature-bullet">▸</span>
-                  <span className="product-feature-text">
-                    <strong>7+ Challenge Categories:</strong> Web, Reverse Engineering, Pwn, Cryptography, Digital Forensics, Cloud, and OSINT.
-                  </span>
-                </li>
-                <li className="product-feature-item">
-                  <span className="product-feature-bullet">▸</span>
-                  <span className="product-feature-text">
-                    <strong>On-Demand Sandboxes:</strong> Practice real-world security scenarios with guided hints, hands-on tasks, and practical learning.
-                  </span>
-                </li>
-                <li className="product-feature-item">
-                  <span className="product-feature-bullet">▸</span>
-                  <span className="product-feature-text">
-                    <strong>Track Your Progress:</strong>  Earn points, improve your skills, climb rankings, and track your journey through cybersecurity.
-                  </span>
-                </li>
-              </ul>
+              <a
+                href={links.practice}
+                className="product-action-btn scale-btn"
+              >
+                <span>Practice</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
             </div>
-
-            <a
-              href="#free-challenge"
-              className="product-action-btn scale-btn"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate("home", "free-challenge");
-              }}
-            >
-              <span>Practice</span>
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </a>
-          </div>
+          </Tilt>
 
           {/* Card 2: CTF-as-a-Service */}
-          <div className="product-card" id="products-ctf">
-            <div>
-              <div className="product-top-row">
-                <span className="product-badge-pill">Core Product</span>
-                <button
-                  type="button"
-                  className="product-addon-btn"
-                  onClick={() => setIsAddonsOpen(true)}
-                  aria-label="View Add-On Services for CTF-as-a-Service"
-                  title="View available tournament Add-On Services"
-                >
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <line x1="12" y1="5" x2="12" y2="19"></line>
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                  </svg>
-                  <span>Add-On Services</span>
-                </button>
+          <Tilt rotationFactor={8} isRevese className="h-full flex flex-col">
+            <div className="product-card h-full" id="products-ctf">
+              <div>
+                <h3 className="product-title">CTF-as-a-Service (CTF-aaS)</h3>
+                <p className="product-tagline">// Turnkey Tournament Orchestration</p>
+                <p className="product-desc">
+                  A platform that helps colleges, companies, and cybersecurity communities organize and host CTF competitions with easy setup, automated scoring, and real-time participant tracking.
+                </p>
+
+                <ul className="product-features-list">
+                  <li className="product-feature-item">
+                    <span className="product-feature-bullet">▸</span>
+                    <span className="product-feature-text">
+                      <strong>Easy Competition setup:</strong> Create and manage CTF events with custom challenges, rules, and difficulty levels..
+                    </span>
+                  </li>
+                  <li className="product-feature-item">
+                    <span className="product-feature-bullet">▸</span>
+                    <span className="product-feature-text">
+                      <strong>Automated Scoring & Ranking:</strong> Track submissions, award points automatically, and display live leaderboards.
+                    </span>
+                  </li>
+                  <li className="product-feature-item">
+                    <span className="product-feature-bullet">▸</span>
+                    <span className="product-feature-text">
+                      <strong>Flexible Event Support:</strong> Host college-level, corporate, community, and online cybersecurity competitions.
+                    </span>
+                  </li>
+                </ul>
               </div>
-              <h3 className="product-title">CTF-as-a-Service (CTF-aaS)</h3>
-              <p className="product-tagline">// Turnkey Tournament Orchestration</p>
-              <p className="product-desc">
-                A platform that helps colleges, companies, and cybersecurity communities organize and host CTF competitions with easy setup, automated scoring, and real-time participant tracking.
-              </p>
 
-              <ul className="product-features-list">
-                <li className="product-feature-item">
-                  <span className="product-feature-bullet">▸</span>
-                  <span className="product-feature-text">
-                    <strong>Easy Competition setup:</strong> Create and manage CTF events with custom challenges, rules, and difficulty levels..
-                  </span>
-                </li>
-                <li className="product-feature-item">
-                  <span className="product-feature-bullet">▸</span>
-                  <span className="product-feature-text">
-                    <strong>Automated Scoring & Ranking:</strong> Track submissions, award points automatically, and display live leaderboards.
-                  </span>
-                </li>
-                <li className="product-feature-item">
-                  <span className="product-feature-bullet">▸</span>
-                  <span className="product-feature-text">
-                    <strong>Flexible Event Support:</strong> Host college-level, corporate, community, and online cybersecurity competitions.
-                  </span>
-                </li>
-              </ul>
+              <button
+                type="button"
+                onClick={() => setIsAddonsOpen(true)}
+                aria-label="View Add-On Services for CTF-as-a-Service"
+                style={{ background: "none", border: "none", padding: 0, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: "4px", color: "inherit", fontSize: "0.85rem", opacity: 0.75, marginBottom: "0.75rem" }}
+              >
+                <Plus size={14} />
+                <span>Add-On Services</span>
+              </button>
+
+              <a
+                href={links.competitions}
+                className="product-action-btn scale-btn"
+              >
+                <span>Host a Competition</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
             </div>
-
-            <a
-              href="#contact"
-              className="product-action-btn scale-btn"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate("contact");
-              }}
-            >
-              <span>Host a Competition</span>
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </a>
-          </div>
+          </Tilt>
 
           {/* Card 3: Writeup Service */}
-          <div className="product-card" id="products-writeups">
-            <div>
-              <div className="product-top-row">
-                <span className="product-badge-pill">Solution</span>
+          <Tilt rotationFactor={8} isRevese className="h-full flex flex-col">
+            <div className="product-card h-full" id="products-writeups">
+              <div>
+                <h3 className="product-title">Writeup Service</h3>
+                <p className="product-tagline">// Comprehensive Challenge Exploit Guides</p>
+                <p className="product-desc">
+                  ExoQuest provides detailed solutions and explanations for cybersecurity challenges, helping users understand how vulnerabilities work, how challenges are solved, and how to improve their problem-solving skills.
+                </p>
+
+                <ul className="product-features-list">
+                  <li className="product-feature-item">
+                    <span className="product-feature-bullet">▸</span>
+                    <span className="product-feature-text">
+                      <strong>100% Challenge Coverage:</strong> Official, verified writeups covering every challenge from web exploitation and crypto to reverse engineering and pwn.
+                    </span>
+                  </li>
+                  <li className="product-feature-item">
+                    <span className="product-feature-bullet">▸</span>
+                    <span className="product-feature-text">
+                      <strong>Root-Cause &amp; PoC Scripts:</strong> Detailed vulnerability dissection, reproduction steps, attack payload breakdowns, and automated solver scripts.
+                    </span>
+                  </li>
+                  <li className="product-feature-item">
+                    <span className="product-feature-bullet">▸</span>
+                    <span className="product-feature-text">
+                      <strong>Educational Methodology:</strong> Understand the reasoning behind each solution, explore alternative approaches, and learn new techniques from detailed challenge walkthroughs.
+                    </span>
+                  </li>
+                </ul>
               </div>
-              <h3 className="product-title">Writeup Service</h3>
-              <p className="product-tagline">// Comprehensive Challenge Exploit Guides</p>
-              <p className="product-desc">
-                ExoQuest provides detailed solutions and explanations for cybersecurity challenges, helping users understand how vulnerabilities work, how challenges are solved, and how to improve their problem-solving skills.
-              </p>
 
-              <ul className="product-features-list">
-                <li className="product-feature-item">
-                  <span className="product-feature-bullet">▸</span>
-                  <span className="product-feature-text">
-                    <strong>100% Challenge Coverage:</strong> Official, verified writeups covering every challenge from web exploitation and crypto to reverse engineering and pwn.
-                  </span>
-                </li>
-                <li className="product-feature-item">
-                  <span className="product-feature-bullet">▸</span>
-                  <span className="product-feature-text">
-                    <strong>Root-Cause &amp; PoC Scripts:</strong> Detailed vulnerability dissection, reproduction steps, attack payload breakdowns, and automated solver scripts.
-                  </span>
-                </li>
-                <li className="product-feature-item">
-                  <span className="product-feature-bullet">▸</span>
-                  <span className="product-feature-text">
-                    <strong>Educational Methodology:</strong> Understand the reasoning behind each solution, explore alternative approaches, and learn new techniques from detailed challenge walkthroughs.
-                  </span>
-                </li>
-              </ul>
+              <a
+                href={links.writeups}
+                className="product-action-btn scale-btn"
+              >
+                <span>Writeups</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
             </div>
-
-            <a
-              href="#contact"
-              className="product-action-btn scale-btn"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate("contact");
-              }}
-            >
-              <span>Writeups</span>
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </a>
-          </div>
+          </Tilt>
         </div>
       </section>
       {/* CTF Add-On Services Modal */}

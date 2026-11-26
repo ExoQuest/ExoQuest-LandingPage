@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "../styles/style.css";
+@import "../styles/style.css" layer(base);
 @import "../styles/CardSwap.css";
 @import "../styles/CircularGallery.css";
 
