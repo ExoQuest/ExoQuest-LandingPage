@@ -2,6 +2,7 @@
 @import "../styles/style.css" layer(base);
 @import "../styles/CardSwap.css";
 @import "../styles/CircularGallery.css";
+@import "../styles/home.css";
 
 /* Next.js Root adjustments */
 :root {

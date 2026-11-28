@@ -1,14 +1,40 @@
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
-import { GhostFibers } from "@/components/effects/GhostFibers";
+import { GridBackground } from "@/components/home/GridBackground";
+import { ScrollProgress } from "@/components/home/ScrollProgress";
 import { SiteHeader, NavRoute } from "@/components/layout/SiteHeader";
 import { Footer } from "@/components/layout/Footer";
 import { HomeView } from "@/components/views/HomeView";
-import { ProductsView } from "@/components/views/ProductsView";
-import { SolutionsView } from "@/components/views/SolutionsView";
 import { LegalModals, ModalType } from "@/components/legal/LegalModals";
 import { CookieConsentBanner } from "@/components/legal/CookieConsentBanner";
+
+/** Hash aliases that resolve to a section id on the Home page. */
+const HASH_ALIASES: Record<string, string> = {
+  events: "trust",
+  "products-learn": "products-writeups",
+  products: "products",
+  solutions: "solutions",
+  home: "home",
+};
+
+/** Which header link is highlighted while each section is in view. */
+const SECTION_ROUTE: Record<string, NavRoute> = {
+  home: "home",
+  products: "products",
+  solutions: "solutions",
+  trust: "home",
+  about: "home",
+};
+
+function scrollToSection(id: string, behavior: ScrollBehavior = "smooth") {
+  if (id === "home") {
+    window.scrollTo({ top: 0, behavior });
+    return;
+  }
+  // scroll-margin-top on the target (home.css) offsets the fixed header.
+  document.getElementById(id)?.scrollIntoView({ behavior, block: "start" });
+}
 
 export default function HomePage() {
   const [currentRoute, setCurrentRoute] = useState<NavRoute>("home");
@@ -25,131 +51,69 @@ export default function HomePage() {
     return () => clearTimeout(t);
   }, []);
 
-  const routeMap: Record<string, { route: NavRoute; target?: string }> = {
-    home: { route: "home", target: "home" },
-    trust: { route: "home", target: "trust" },
-    events: { route: "home", target: "trust" },
-    "free-challenge": { route: "home", target: "free-challenge" },
-    about: { route: "home", target: "about" },
-    products: { route: "products", target: "products" },
-    "products-practice": { route: "products", target: "products-practice" },
-    "products-ctf": { route: "products", target: "products-ctf" },
-    "products-writeups": { route: "products", target: "products-writeups" },
-    "products-learn": { route: "products", target: "products-writeups" },
-    solutions: { route: "solutions", target: "solutions" },
-    "solutions-colleges": { route: "solutions", target: "solutions-colleges" },
-    "solutions-companies": { route: "solutions", target: "solutions-companies" },
-    "solutions-communities": { route: "solutions", target: "solutions-communities" },
-    "solutions-individuals": { route: "solutions", target: "solutions-individuals" },
-    contact: { route: "contact", target: "contact" },
-    support: { route: "support", target: "support" },
-  };
-
   const handleNavigate = useCallback((route: NavRoute, targetId?: string) => {
     if (route === "support" || route === "contact") {
       window.location.href = route === "contact" ? "/support#contact" : "/support";
       return;
     }
+    const target = targetId ?? route;
     setCurrentRoute(route);
-    if (targetId) {
-      window.history.pushState(null, "", `#${targetId}`);
-      setTimeout(() => {
-        const idMap: Record<string, number> = {
-          "solutions-colleges": 0,
-          "solutions-companies": 1,
-          "solutions-communities": 2,
-          "solutions-individuals": 3,
-        };
-        if (idMap[targetId] !== undefined && (window as any).cardSwapApi) {
-          (window as any).cardSwapApi.fit?.();
-          (window as any).cardSwapApi.refresh?.();
-          (window as any).cardSwapApi.goToCardIndex?.(idMap[targetId]);
-        }
-        const el = document.getElementById(targetId);
-        if (el) {
-          el.scrollIntoView({ behavior: "smooth" });
-        }
-      }, 60);
-    } else {
-      window.history.pushState(null, "", `#${route}`);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      if (route === "solutions" && (window as any).cardSwapApi) {
-        setTimeout(() => {
-          (window as any).cardSwapApi.fit?.();
-          (window as any).cardSwapApi.refresh?.();
-        }, 80);
-      }
-    }
+    window.history.pushState(null, "", `#${target}`);
+    // Let any state-driven layout settle before measuring.
+    setTimeout(() => scrollToSection(target), 30);
   }, []);
 
+  // Deep links and back/forward: #products-ctf, #solutions-colleges, #events ...
   useEffect(() => {
-    const handleHash = () => {
-      const hash = window.location.hash.replace("#", "");
-      if (!hash) return;
-      if (hash === "contact") {
+    const handleHash = (initial: boolean) => {
+      const raw = window.location.hash.replace("#", "");
+      if (!raw) return;
+      if (raw === "contact") {
         window.location.href = "/support#contact";
         return;
       }
-      const matched = routeMap[hash];
-      if (matched) {
-        setCurrentRoute(matched.route);
-        if (matched.target) {
-          setTimeout(() => {
-            const idMap: Record<string, number> = {
-              "solutions-colleges": 0,
-              "solutions-companies": 1,
-              "solutions-communities": 2,
-              "solutions-individuals": 3,
-            };
-            if (idMap[matched.target!] !== undefined && (window as any).cardSwapApi) {
-              (window as any).cardSwapApi.fit?.();
-              (window as any).cardSwapApi.refresh?.();
-              (window as any).cardSwapApi.goToCardIndex?.(idMap[matched.target!]);
-            }
-            const el = document.getElementById(matched.target!);
-            if (el) el.scrollIntoView({ behavior: "smooth" });
-          }, 80);
-        }
-      }
+      const target = HASH_ALIASES[raw] ?? raw;
+      setTimeout(() => scrollToSection(target, initial ? "auto" : "smooth"), initial ? 120 : 30);
     };
 
-    handleHash();
-    window.addEventListener("hashchange", handleHash);
-    return () => window.removeEventListener("hashchange", handleHash);
+    handleHash(true);
+    const onHashChange = () => handleHash(false);
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
+
+  // Scroll-spy: keep the header highlight in step with the section in view.
+  useEffect(() => {
+    const ids = Object.keys(SECTION_ROUTE);
+    const els = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
+    if (!els.length || !("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const route = SECTION_ROUTE[entry.target.id];
+          if (route) setCurrentRoute(route);
+        });
+      },
+      { rootMargin: "-40% 0px -55% 0px", threshold: 0 }
+    );
+    els.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
   }, []);
 
   return (
     <>
-      {/* ===== GHOST FIBERS BACKGROUND ===== */}
-      <div className="fixed inset-0 w-screen h-screen pointer-events-none z-0 overflow-hidden" aria-hidden="true">
-        <GhostFibers
-          glowColor="#8b5cf6"
-          layers={3}
-          twist={1.2}
-          threads={72}
-          fiberStyle="dots"
-          depthOfField={0.85}
-          hoverEffect="focus"
-          intro={true}
-          mouseInteraction={true}
-        />
-      </div>
+      {/* ===== GRID BACKGROUND ===== */}
+      <GridBackground />
+      <ScrollProgress />
 
       {/* ===== SITE HEADER ===== */}
       <SiteHeader currentRoute={currentRoute} onNavigate={handleNavigate} />
 
-      {/* ===== MAIN APPLICATION VIEWS ===== */}
+      {/* ===== HOME (Products and Solutions now live here) ===== */}
       <main>
-        <HomeView
-          isActive={currentRoute === "home"}
-          onNavigate={handleNavigate}
-          onShowToast={showToast}
-        />
-        <ProductsView
-          isActive={currentRoute === "products"}
-          onNavigate={handleNavigate}
-        />
-        <SolutionsView isActive={currentRoute === "solutions"} />
+        <HomeView isActive onNavigate={handleNavigate} onShowToast={showToast} />
       </main>
 
       {/* ===== MIRRORED FOOTER ===== */}
